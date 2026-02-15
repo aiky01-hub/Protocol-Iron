@@ -31,8 +31,10 @@ public class Gun : MonoBehaviour
     [Header("Shooting Raycast Settings")]
     [SerializeField] private float fireDistance = 100f;
     [SerializeField] private float fireSpread = 3.0f;
-    [SerializeField] private LayerMask hitLayers;
 
+    [Header("Hit Layers")]
+    [SerializeField] private LayerMask hitLayers;
+ 
     [SerializeField] private TrailRenderer BulletTrails;
 
     private Animator animator;
@@ -154,7 +156,7 @@ public class Gun : MonoBehaviour
 
         if (hitSomething)
         {
-            //Logic
+            Debug.Log(hit.collider.gameObject.layer);
         }
     }
 
@@ -192,7 +194,7 @@ public class Gun : MonoBehaviour
     private void ShootGun()
     {
         audioSource.PlayOneShot(bulletSound);
-        animator.SetTrigger("IsShooting");
+        animator.Play("Shoot");
         PlayMuzzleFlash();
         currentBulletInMagazine--;
         TryAutoReload();
