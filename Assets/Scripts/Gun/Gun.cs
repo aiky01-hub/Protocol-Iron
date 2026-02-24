@@ -34,7 +34,7 @@ public class Gun : MonoBehaviour
 
     [Header("Hit Layers")]
     [SerializeField] private LayerMask hitLayers;
- 
+
     [SerializeField] private TrailRenderer BulletTrails;
 
     private Animator animator;
@@ -157,6 +157,31 @@ public class Gun : MonoBehaviour
         if (hitSomething)
         {
             Debug.Log(hit.collider.gameObject.layer);
+            BossEffectsManager boss = hit.collider.gameObject.GetComponentInParent<BossEffectsManager>();
+
+            if (boss != null)
+            {
+                if (hit.collider.gameObject.layer == 9)
+                {
+                    boss.DamageBossBody();
+                }
+                else if (hit.collider.gameObject.layer == 10)
+                {
+                    boss.DamageBossRightHand();
+                }
+                else if (hit.collider.gameObject.layer == 11)
+                {
+                    boss.DamageBossLeftHand();
+                }
+                else if (hit.collider.gameObject.layer == 12)
+                {
+                    boss.DamageBossRightLeg();
+                }
+                else if (hit.collider.gameObject.layer == 13)
+                {
+                    boss.DamageBossLeftLeg();
+                }
+            }
         }
     }
 

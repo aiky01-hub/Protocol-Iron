@@ -13,12 +13,17 @@ public class BossPursueState : BossState
 
     public override BossState Tick(BossController bossController)
     {
-        Debug.Log("balls (PursueState)");
+        if (bossController.isPerformingAction)
+        {
+            bossController.animator.SetFloat("Vertical", 0, 0.2f, Time.deltaTime);
+            return this;
+        }
+        
         MoveTowardsCurrentTarget(bossController);
         RotateTowardsTarget(bossController);
-        
-        if (bossController.distanceFromCurrentTarget <= bossController.minimumAttackDistance)
+        if (bossController.distanceFromCurrentTarget <= bossController.maximumAttackDistance)
         {
+            bossController.bossNavMeshAgent.enabled = false;
             return bossAttackState;
         }
         else
