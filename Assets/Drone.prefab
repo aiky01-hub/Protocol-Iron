@@ -1,0 +1,183 @@
+git add Assets/Scripts/Enemy/Drone.meta Assets/Scripts/Enemy/Drone/ Assets/Drone.prefab Assets/Drone.prefab.meta Assets/Scenes/SampleScene.unity
+git commit -m "Add drone pickup system"
+git pushgit add Assets/Scripts/Enemy/Drone.meta Assets/Scripts/Enemy/Drone/ Assets/Drone.prefab Assets/Drone.prefab.meta Assets/Scenes/SampleScene.unity
+git commit -m "Add drone pickup system"
+git push%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &5666956486808461730
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1172322116248032344}
+  - component: {fileID: 223025167841354885}
+  - component: {fileID: 6211069226642003591}
+  - component: {fileID: 1207920630177904696}
+  - component: {fileID: 675514827182664170}
+  - component: {fileID: 709507129756392066}
+  - component: {fileID: 4925868530948240908}
+  - component: {fileID: 5873325306625705479}
+  - component: {fileID: 2512871390148612342}
+  m_Layer: 0
+  m_Name: Drone
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1172322116248032344
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &223025167841354885
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5986a31a28e4ba74cb8d756fb0afcf29, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  moveToTargetState: {fileID: 0}
+  patrolCenter: {fileID: 0}
+  patrolRadius: 3
+  patrolSpeed: 30
+--- !u!114 &6211069226642003591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  pickUpState: {fileID: 0}
+  idleState: {fileID: 0}
+--- !u!114 &1207920630177904696
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  returnState: {fileID: 0}
+  idleState: {fileID: 0}
+  pickupReachDistance: 1.5
+--- !u!114 &675514827182664170
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dropOffState: {fileID: 0}
+  idleState: {fileID: 0}
+--- !u!114 &709507129756392066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &4925868530948240908
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  idleState: {fileID: 0}
+--- !u!54 &5873325306625705479
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  serializedVersion: 4
+  m_Mass: 1
+  m_Drag: 0
+  m_AngularDrag: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 0
+  m_IsKinematic: 1
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!114 &2512871390148612342
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5666956486808461730}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29f0ddc54e6da214882fe95880f0f87d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  startingState: {fileID: 223025167841354885}
+  currentState: {fileID: 0}
+  flySpeed: 8
+  rotationSpeed: 5
+  hoverHeight: 3
+  arrivalThreshold: 0.5
+  hoverBobAmplitude: 0.25
+  hoverBobFrequency: 2
+  carryOffset: {x: 0, y: -1, z: 0}
+  carryLerpSpeed: 10
+  assignedTarget: {fileID: 0}
+  reattachPoint: {fileID: 0}
+  isCarrying: 0
+  manager: {fileID: 0}
+  droneRigidbody: {fileID: 0}
