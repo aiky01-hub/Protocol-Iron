@@ -17,4 +17,11 @@ public class BossAnimationManager : MonoBehaviour
         bossController.isPerformingAction = true;
         bossController.animator.CrossFade(attackAnimation, 0.2f);
     }
+
+    public void PlayTargetActionAnimation(string actionAnimation)
+    {
+        bossController.animator.applyRootMotion = true;
+        bossController.isPerformingAction = true;
+        bossController.animator.CrossFade(actionAnimation, 0.2f);
+    }
 }

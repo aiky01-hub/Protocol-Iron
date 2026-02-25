@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BossHeadRam
   m_EditorClassIdentifier: 
   attackAnimation: Attack_Head_Ram
-  attackCooldown: 5
+  attackCooldown: 3
   maximumAttackAngle: 20
   minimumAttackAngle: -20
   maximumAttackDistance: 9

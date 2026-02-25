@@ -8,6 +8,7 @@ public class BossController : MonoBehaviour
 {
     public BossAnimationManager bossAnimationManager;
     public BossIdleState startingState;
+    public BossStatManager bossStatManager;
 
     [Header("Current State")]
     [SerializeField] private BossState currentState;
@@ -37,6 +38,7 @@ public class BossController : MonoBehaviour
 
     [Header("Flags")]
     public bool isPerformingAction;
+    public bool isDead;
 
     void Awake()
     {
@@ -45,11 +47,13 @@ public class BossController : MonoBehaviour
         bossRigidbody = GetComponent<Rigidbody>();
         bossNavMeshAgent = GetComponentInChildren<NavMeshAgent>();
         bossAnimationManager = GetComponent<BossAnimationManager>();
+        bossStatManager = GetComponent<BossStatManager>();
     }
 
     void FixedUpdate()
     {
-        HandleStateMachine();
+        if (!isDead)
+            HandleStateMachine();
     }
 
     void Update()

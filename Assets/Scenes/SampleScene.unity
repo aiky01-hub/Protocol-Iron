@@ -2136,6 +2136,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   actionMap: {fileID: -944628639613478452, guid: 8adea1c9d26ac394f9f46a20d62d18b2, type: 3}
+  damage: 5
   muzzleFlashPrefab: {fileID: 3310142936076047789, guid: e93998b67d604c740a509941e2837273, type: 3}
   muzzleFlashTransform: {fileID: 217258971}
   audioSource: {fileID: 322365524}
@@ -8516,6 +8517,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bossAnimationManager: {fileID: 0}
   startingState: {fileID: 1803308152}
+  bossStatManager: {fileID: 0}
   currentState: {fileID: 0}
   currentTarget: {fileID: 0}
   targetDirection: {x: 0, y: 0, z: 0}
@@ -8529,6 +8531,7 @@ MonoBehaviour:
   minimumAttackDistance: 8
   maximumAttackDistance: 9
   isPerformingAction: 0
+  isDead: 0
 --- !u!1 &1431823596
 GameObject:
   m_ObjectHideFlags: 0
@@ -10232,7 +10235,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   bossAttackActions: []
   potentialAttacks: []
-  currentAttack: {fileID: 0}
+  currentAttack: {fileID: 11400000, guid: 938e8798066619d4b89fcb537a81da88, type: 2}
   hasPerformedAttack: 0
 --- !u!1 &1813571822
 GameObject:
@@ -13134,6 +13137,7 @@ GameObject:
   - component: {fileID: 1378230102}
   - component: {fileID: 4384927296216876738}
   - component: {fileID: 4384927296216876739}
+  - component: {fileID: 4384927296216876740}
   m_Layer: 3
   m_Name: MediumMechStrikerMasterPrefab
   m_TagString: Untagged
@@ -15209,6 +15213,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ad71581f98d5b5d488f29bd45ecec3c3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &4384927296216876740
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1762146536897031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b2cb00b25cf55a14a807ff38f3776a6c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  overallHealth: 100
+  leftHandHealth: 10
+  rightHandHealth: 10
+  leftLegHealth: 10
+  rightLegHealth: 10
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

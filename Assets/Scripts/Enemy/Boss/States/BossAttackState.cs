@@ -33,7 +33,7 @@ public class BossAttackState : BossState
             return this;
         }
 
-        if (!hasPerformedAttack && bossController.attackCooldownTimer >= 0)
+        if (!hasPerformedAttack && bossController.attackCooldownTimer <= 0)
         {
             if (currentAttack == null)
             {
@@ -58,11 +58,9 @@ public class BossAttackState : BossState
 
     private void GetNewAttack(BossController bossController)
     {
-        Debug.Log("Called");
         for (int i = 0; i < bossAttackActions.Length; i++)
         {
             BossAttackAction bossAttack = bossAttackActions[i];
-
             if (bossController.distanceFromCurrentTarget <= bossAttack.maximumAttackDistance && bossController.distanceFromCurrentTarget >= bossAttack.minimumAttackDistance)
             {
                 Debug.Log("Passed Distance Check");
