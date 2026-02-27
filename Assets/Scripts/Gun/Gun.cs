@@ -10,6 +10,9 @@ public class Gun : MonoBehaviour
     [Header("Action Map")]
     [SerializeField] private InputActionAsset actionMap;
 
+    [Header("Weapon Damage")]
+    public int damage = 5;
+
     [Header("Muzzle Flash Settings")]
     [SerializeField] private GameObject muzzleFlashPrefab;
     [SerializeField] private Transform muzzleFlashTransform;
@@ -34,7 +37,7 @@ public class Gun : MonoBehaviour
 
     [Header("Hit Layers")]
     [SerializeField] private LayerMask hitLayers;
- 
+
     [SerializeField] private TrailRenderer BulletTrails;
 
     private Animator animator;
@@ -156,7 +159,31 @@ public class Gun : MonoBehaviour
 
         if (hitSomething)
         {
-            Debug.Log(hit.collider.gameObject.layer);
+            BossEffectsManager boss = hit.collider.gameObject.GetComponentInParent<BossEffectsManager>();
+
+            if (boss != null)
+            {
+                if (hit.collider.gameObject.layer == 9)
+                {
+                    boss.DamageBossBody(damage);
+                }
+                else if (hit.collider.gameObject.layer == 10)
+                {
+                    boss.DamageBossRightHand(damage);
+                }
+                else if (hit.collider.gameObject.layer == 11)
+                {
+                    boss.DamageBossLeftHand(damage);
+                }
+                else if (hit.collider.gameObject.layer == 12)
+                {
+                    boss.DamageBossRightLeg(damage);
+                }
+                else if (hit.collider.gameObject.layer == 13)
+                {
+                    boss.DamageBossLeftLeg(damage);
+                }
+            }
         }
     }
 

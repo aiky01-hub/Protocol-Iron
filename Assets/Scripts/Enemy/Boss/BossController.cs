@@ -6,14 +6,18 @@ using UnityEngine.SocialPlatforms;
 
 public class BossController : MonoBehaviour
 {
-    public BossState startingState;
+    public BossAnimationManager bossAnimationManager;
+    public BossIdleState startingState;
+    public BossStatManager bossStatManager;
 
     [Header("Current State")]
     [SerializeField] private BossState currentState;
 
     [Header("Current Target")]
     public FirstPersonController currentTarget;
+    public Vector3 targetDirection;
     public float distanceFromCurrentTarget;
+    public float viewableAngleFromCurrentTarget;
 
     [Header("Animator")]
     public Animator animator;
@@ -28,7 +32,13 @@ public class BossController : MonoBehaviour
     public float rotationSpeed = 5f;
 
     [Header("Attack")]
-    public float minimumAttackDistance = 1f;
+    public float attackCooldownTimer;
+    public float minimumAttackDistance = 8f;
+    public float maximumAttackDistance = 9f;
+
+    [Header("Flags")]
+    public bool isPerformingAction;
+    public bool isDead;
 
     void Awake()
     {
@@ -36,19 +46,29 @@ public class BossController : MonoBehaviour
         animator = GetComponent<Animator>();
         bossRigidbody = GetComponent<Rigidbody>();
         bossNavMeshAgent = GetComponentInChildren<NavMeshAgent>();
+        bossAnimationManager = GetComponent<BossAnimationManager>();
+        bossStatManager = GetComponent<BossStatManager>();
     }
 
     void FixedUpdate()
     {
-        HandleStateMachine();
+        if (!isDead)
+            HandleStateMachine();
     }
 
     void Update()
     {
         bossNavMeshAgent.transform.localPosition = Vector3.zero;
 
-        if(currentTarget != null)
+        if (attackCooldownTimer > 0)
         {
+            attackCooldownTimer = attackCooldownTimer - Time.deltaTime;
+        }
+
+        if (currentTarget != null)
+        {
+            targetDirection = currentTarget.transform.position - transform.position;
+            viewableAngleFromCurrentTarget = Vector3.SignedAngle(targetDirection, transform.forward, Vector3.up);
             distanceFromCurrentTarget = Vector3.Distance(currentTarget.transform.position, transform.position);
         }
     }
