@@ -17,12 +17,24 @@ public class DronePickUpState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
+        Debug.Log($"[DronePickUpState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget}");
         if (drone.assignedTarget == null){
             drone.ClearAssignment();
             return idleState;
         }
 
-        // Descend toward the object
+        // Escort drones fly near the target but don't physically pick it up
+        if (!drone.isLeadDrone){
+            Vector3 escortPos = drone.assignedTarget.transform.position + Vector3.up * (pickupReachDistance + 1f);
+            bool escortClose = drone.MoveToward(escortPos);
+            // Wait for the lead drone to pick it up (object will become carried)
+            if (drone.assignedTarget.isBeingCarried){
+                return returnState;
+            }
+            return this;
+        }
+
+        // Lead drone: descend toward the object and grab it
         Vector3 pickupPos = drone.assignedTarget.transform.position + Vector3.up * pickupReachDistance;
         bool closeEnough = drone.MoveToward(pickupPos);
 

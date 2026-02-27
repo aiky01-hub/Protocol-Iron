@@ -11,6 +11,7 @@ public class DroneMoveToTargetState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
+        Debug.Log($"[DroneMoveToTargetState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget}");
         // if target lost, go back to idle
         if (drone.assignedTarget == null){
             drone.ClearAssignment();

@@ -3,6 +3,7 @@ using UnityEngine;
 public class DroneIdleState : DroneState{
     [Header("State References")]
     [SerializeField] private DroneMoveToTargetState moveToTargetState;
+    [SerializeField] private DroneAttackState attackState;
 
     [Header("Hover Patrol (optional)")]
     [Tooltip("If set, the drone will slowly orbit this point while idle.")]
@@ -21,20 +22,29 @@ public class DroneIdleState : DroneState{
     void Awake(){
         if (moveToTargetState == null)
             moveToTargetState = GetComponent<DroneMoveToTargetState>();
+        if (attackState == null)
+            attackState = GetComponent<DroneAttackState>();
     }
 
     public override DroneState Tick(DroneController drone){
+        Debug.Log($"[DroneIdleState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget} attackTarget={drone.attackTarget} homePos={homePosition}");
+
         // STore drone return point
         if (!homeSet){
             homePosition = drone.transform.position;
             homeSet = true;
         }
 
+        // if a limb has been assigned, go pick it up(highest priority)
         if (drone.assignedTarget != null){
             return moveToTargetState;
         }
 
-        // Return to home position
+        // if a player attack target exists, switch to attack mode(second priority)
+        if (drone.attackTarget != null && attackState != null){
+            return attackState;
+        }
+
         float distToHome = Vector3.Distance(drone.transform.position, homePosition);
         if (distToHome > drone.arrivalThreshold){
             drone.MoveToward(homePosition);

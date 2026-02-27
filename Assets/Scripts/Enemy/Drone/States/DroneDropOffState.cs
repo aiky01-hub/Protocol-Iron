@@ -10,21 +10,24 @@ public class DroneDropOffState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        // Place the object at the reattach point and re-parent to the boss
-        if (drone.assignedTarget != null && drone.reattachPoint != null){
-            // Unparent from drone
-            drone.assignedTarget.transform.SetParent(null);
+        Debug.Log($"[DroneDropOffState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget}");
+        // Only the lead drone physically drops and reattaches the limb
+        if (drone.isLeadDrone){
+            if (drone.assignedTarget != null && drone.reattachPoint != null){
+                // Unparent from drone
+                drone.assignedTarget.transform.SetParent(null);
 
-            // Snap to the reattach point
-            drone.assignedTarget.transform.position = drone.reattachPoint.position;
-            drone.assignedTarget.transform.rotation = drone.reattachPoint.rotation;
+                // Go to the reattach point
+                drone.assignedTarget.transform.position = drone.reattachPoint.position;
+                drone.assignedTarget.transform.rotation = drone.reattachPoint.rotation;
 
-            // Re-parent to the reattach point so it follows the boss
-            drone.assignedTarget.transform.SetParent(drone.reattachPoint);
+                // Re-parent to the reattach point so it follows the boss
+                drone.assignedTarget.transform.SetParent(drone.reattachPoint);
+            }
+
+            // Release the object
+            drone.DropObject();
         }
-
-        // Release the object
-        drone.DropObject();
 
         // Tell manager that drone finished its job
         if (drone.manager != null){

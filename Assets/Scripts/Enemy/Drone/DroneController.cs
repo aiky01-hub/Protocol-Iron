@@ -5,7 +5,12 @@ using UnityEngine;
 public class DroneController : MonoBehaviour{
     [Header("State Machine")]
     public DroneState startingState;
-    [SerializeField] private DroneState currentState;
+    [SerializeField] private DroneState _currentState;
+
+    public DroneState currentState{
+        get => _currentState;
+        set => _currentState = value;
+    }
 
     [Header("Movement")]
     [Tooltip("Speed when flying toward a target or returning.")]
@@ -34,6 +39,22 @@ public class DroneController : MonoBehaviour{
     [Tooltip("How quickly the carried object lerps into the carry position.")]
     public float carryLerpSpeed = 10f;
 
+    [Header("Audio")]
+    [Tooltip("Looping hover/hum sound. Plays continuously while the drone is alive.")]
+    public AudioClip hoverSound;
+
+    [Tooltip("Sound played when the drone fires a shot.")]
+    public AudioClip shootSound;
+
+    [Tooltip("Sound played when the drone picks up a limb.")]
+    public AudioClip pickupSound;
+
+    [Tooltip("Sound played when the drone drops off a limb.")]
+    public AudioClip dropOffSound;
+
+    // ---- Cached components ----
+    [HideInInspector] public AudioSource audioSource;
+
     // ---- Runtime state ----
 
     /// The boss limb assigned to the drone.
@@ -45,6 +66,15 @@ public class DroneController : MonoBehaviour{
 
     [HideInInspector] public DroneManager manager;
 
+    /// The player the drone should attack when not picking up limbs.
+    [HideInInspector] public Transform attackTarget;
+
+    /// Unique angle offset so drones spread around the player.
+    [HideInInspector] public float orbitAngleOffset;
+
+    /// Whether this drone is the lead drone in a pickup group.
+    [HideInInspector] public bool isLeadDrone;
+
     // ---- Cached components ----
     [HideInInspector] public Rigidbody droneRigidbody;
 
@@ -53,14 +83,31 @@ public class DroneController : MonoBehaviour{
         if (startingState == null)
             startingState = GetComponent<DroneIdleState>();
 
-        currentState = startingState;
+        _currentState = startingState;
         droneRigidbody = GetComponent<Rigidbody>();
+
+        // Set up AudioSource
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null)
+            audioSource = gameObject.AddComponent<AudioSource>();
+
+        audioSource.spatialBlend = 1f;
+        audioSource.minDistance = 2f;
+        audioSource.maxDistance = 30f;
+        audioSource.rolloffMode = AudioRolloffMode.Linear;
+
+        // Start the hover loop
+        if (hoverSound != null){
+            audioSource.clip = hoverSound;
+            audioSource.loop = true;
+            audioSource.Play();
+        }
     }
 
     void FixedUpdate(){
         HandleStateMachine();
     }
-
+    
     private void HandleStateMachine(){
         if (currentState != null)
         {
@@ -89,6 +136,8 @@ public class DroneController : MonoBehaviour{
         if (step.magnitude > distance)
             step = direction;
 
+        Debug.Log($"[MoveToward] {gameObject.name} pos={transform.position} target={targetPosition} step={step} rb={(droneRigidbody != null ? "OK" : "NULL")}");
+
         if (droneRigidbody != null){
             droneRigidbody.MovePosition(transform.position + step);
         }
@@ -96,7 +145,7 @@ public class DroneController : MonoBehaviour{
             transform.position += step;
         }
 
-        // Face movement direction (only on horizontal plane)
+        // Face movement direction
         Vector3 lookDir = new Vector3(direction.x, 0f, direction.z);
         if (lookDir.sqrMagnitude > 0.001f){
             Quaternion targetRotation = Quaternion.LookRotation(lookDir);
@@ -112,6 +161,7 @@ public class DroneController : MonoBehaviour{
 
         assignedTarget.OnPickedUp(this);
         isCarrying = true;
+        PlaySound(pickupSound);
     }
 
     /// Release the limb at the current position.
@@ -121,6 +171,14 @@ public class DroneController : MonoBehaviour{
 
         assignedTarget.OnDroppedOff(this);
         isCarrying = false;
+        PlaySound(dropOffSound);
+    }
+
+    /// Play a one-shot sound effect on this drone.
+    public void PlaySound(AudioClip clip){
+        if (clip != null && audioSource != null){
+            audioSource.PlayOneShot(clip);
+        }
     }
 
     /// clear the drone's assignment so it returns to idle.
@@ -128,6 +186,10 @@ public class DroneController : MonoBehaviour{
         assignedTarget = null;
         reattachPoint = null;
         isCarrying = false;
+        isLeadDrone = false;
+
+        if (manager != null)
+            manager.RecalculateOrbitOffsets();
     }
 
     /// Assign this drone to pickup a fallen limb
