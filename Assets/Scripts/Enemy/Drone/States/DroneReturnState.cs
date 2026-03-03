@@ -13,7 +13,6 @@ public class DroneReturnState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        Debug.Log($"[DroneReturnState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget} isCarrying={drone.isCarrying}");
         // reset if object lost
         if (drone.assignedTarget == null){
             drone.ClearAssignment();

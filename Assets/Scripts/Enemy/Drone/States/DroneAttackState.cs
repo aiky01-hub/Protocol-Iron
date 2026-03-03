@@ -51,7 +51,7 @@ public class DroneAttackState : DroneState{
 
         float detectionRange = 15f;
         float distToPlayer = Vector3.Distance(drone.transform.position, drone.attackTarget.position);
-        if (distToPlayer <= detectionRange) {
+        if (distToPlayer <= detectionRange){
             OrbitPlayer(drone);
             FacePlayer(drone);
             ShootAtPlayer(drone);
@@ -61,21 +61,27 @@ public class DroneAttackState : DroneState{
 
     private void OrbitPlayer(DroneController drone){
         if (drone.attackTarget == null) return;
-        Vector3 playerPos = drone.attackTarget.position;
-        Vector3 forward = drone.attackTarget.forward;
-        float distanceInFront = orbitRadius;
-        float height = orbitHeight;
-        float detectionRange = 15f;
 
-        float distToPlayer = Vector3.Distance(drone.transform.position, playerPos);
-        Vector3 targetPos = playerPos + forward * distanceInFront + Vector3.up * height;
+        Transform player = drone.attackTarget;
+        Vector3 playerPos = player.position;
 
-        Debug.Log($"[OrbitPlayer] {drone.gameObject.name} targetPos={targetPos} playerPos={playerPos} playerForward={forward}");
+        // Spread drones in a fan in front of the player using their unique orbitAngleOffset.
+        // Map the offset (0-360) to a horizontal spread (-spreadAngle to +spreadAngle),
+        // and a slight vertical stagger so they don't overlap.
+        float spreadAngle = 60f; // total fan width in degrees
+        float normalised = (drone.orbitAngleOffset % 360f) / 360f; // 0..1
+        float horizontalAngle = Mathf.Lerp(-spreadAngle * 0.5f, spreadAngle * 0.5f, normalised);
+        float verticalStagger = Mathf.Sin(normalised * Mathf.PI) * 2f; // gentle arc up/down
 
-        if (distToPlayer <= detectionRange) {
-            // Player is in range: move to in front of player
-            drone.MoveToward(targetPos);
-        }
+        // Rotate the player's forward by the horizontal spread angle
+        Quaternion spread = Quaternion.AngleAxis(horizontalAngle, Vector3.up);
+        Vector3 spreadDir = spread * player.forward;
+
+        Vector3 targetPos = playerPos
+            + spreadDir * orbitRadius
+            + Vector3.up * (orbitHeight + verticalStagger);
+
+        drone.MoveToward(targetPos);
     }
 
     private void FacePlayer(DroneController drone){

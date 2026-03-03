@@ -10,7 +10,6 @@ public class DroneDropOffState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        Debug.Log($"[DroneDropOffState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget}");
         // Only the lead drone physically drops and reattaches the limb
         if (drone.isLeadDrone){
             if (drone.assignedTarget != null && drone.reattachPoint != null){

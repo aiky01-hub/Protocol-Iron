@@ -27,7 +27,6 @@ public class DroneIdleState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        Debug.Log($"[DroneIdleState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget} attackTarget={drone.attackTarget} homePos={homePosition}");
 
         // STore drone return point
         if (!homeSet){

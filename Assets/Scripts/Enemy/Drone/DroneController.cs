@@ -136,8 +136,6 @@ public class DroneController : MonoBehaviour{
         if (step.magnitude > distance)
             step = direction;
 
-        Debug.Log($"[MoveToward] {gameObject.name} pos={transform.position} target={targetPosition} step={step} rb={(droneRigidbody != null ? "OK" : "NULL")}");
-
         if (droneRigidbody != null){
             droneRigidbody.MovePosition(transform.position + step);
         }

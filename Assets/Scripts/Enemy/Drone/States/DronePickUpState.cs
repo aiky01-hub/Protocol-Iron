@@ -17,7 +17,6 @@ public class DronePickUpState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        Debug.Log($"[DronePickUpState] {drone.gameObject.name} Tick: assignedTarget={drone.assignedTarget}");
         if (drone.assignedTarget == null){
             drone.ClearAssignment();
             return idleState;
