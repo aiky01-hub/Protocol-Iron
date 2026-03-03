@@ -1,13 +1,17 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-/// Manages a pool of drones and assigns them to pick up fallen robot limbs.
-/// Populate the drones list with  drone GameObjects(objects need to have DroneController component)
+/// Manages a pool of drones. Drones attack the player by default.
+/// When a limb falls off, a group of drones breaks away to retrieve it, then rejoins the attack.
 
 public class DroneManager : MonoBehaviour{
     [Header("Drone Pool")]
     [Tooltip("All drones managed by this manager. Populate in the Inspector.")]
     public List<DroneController> drones = new List<DroneController>();
+
+    [Header("Player Target")]
+    [Tooltip("The player transform. Drones will surround and shoot this target when idle.")]
+    public Transform playerTarget;
 
     [Header("Auto-Detection")]
     [Tooltip("If true, the manager scans the scene each frame for CarriableObjects that need pickup.")]
@@ -23,16 +27,45 @@ public class DroneManager : MonoBehaviour{
     [Tooltip("Reference to the boss transform, used as center for range checks.")]
     public Transform bossTransform;
 
+    [Header("Group Pickup Settings")]
+    [Tooltip("How many drones to send per fallen limb.")]
+    public int dronesPerLimb = 4;
+
     private float scanTimer;
 
     // Track already assigned objects
     private HashSet<CarriableObject> assignedObjects = new HashSet<CarriableObject>();
 
     void Start(){
-        // Register manager on all drones
-        foreach (var drone in drones){
-            if (drone != null)
-                drone.manager = this;
+        // Auto-find child drones if the list is empty
+        if (drones.Count == 0){
+            DroneController[] childDrones = GetComponentsInChildren<DroneController>();
+            foreach (var d in childDrones){
+                drones.Add(d);
+            }
+            Debug.Log("[DroneManager] Auto-found " + drones.Count + " drones as children.");
+        }
+
+        // Auto-find the player if not assigned in Inspector
+        if (playerTarget == null){
+            FirstPersonController player = FindObjectOfType<FirstPersonController>();
+            if (player != null){
+                playerTarget = player.transform;
+                Debug.Log("[DroneManager] Auto-found player: " + player.gameObject.name);
+            }
+            else{
+                Debug.LogWarning("[DroneManager] No player found in scene!");
+            }
+        }
+
+        // Register manager on all drones and assign attack targets
+        for (int i = 0; i < drones.Count; i++){
+            if (drones[i] != null){
+                drones[i].manager = this;
+                drones[i].attackTarget = playerTarget;
+                // Spread drones evenly around the player
+                drones[i].orbitAngleOffset = (360f / drones.Count) * i;
+            }
         }
     }
 
@@ -66,33 +99,42 @@ public class DroneManager : MonoBehaviour{
         }
     }
 
-    /// Request a drone to pick up a fallen limb
+    /// Request a group of drones to pick up a fallen limb
     public bool RequestPickup(CarriableObject target){
         if (target == null) return false;
         if (target.isAssigned || target.isBeingCarried) return false;
 
-        DroneController bestDrone = FindClosestAvailableDrone(target.transform.position);
-        if (bestDrone == null){
-            Debug.LogWarning("[DroneManager] No available drone to pick up: " + target.gameObject.name);
+        // Find multiple available drones sorted by distance
+        List<DroneController> availableDrones = FindClosestAvailableDrones(target.transform.position, dronesPerLimb);
+        if (availableDrones.Count == 0){
+            Debug.LogWarning("[DroneManager] No available drones to pick up: " + target.gameObject.name);
             return false;
         }
 
-        // Assign drone to fallen limb
+        // Assign all drones in the group to the same limb
+        // Only the first drone actually carries it; the rest escort
         target.isAssigned = true;
         assignedObjects.Add(target);
-        bestDrone.AssignPickup(target, target.reattachPoint);
 
-        Debug.Log("[DroneManager] Assigned drone '" + bestDrone.gameObject.name + "' to pick up '" + target.gameObject.name + "'");
+        for (int i = 0; i < availableDrones.Count; i++){
+            availableDrones[i].AssignPickup(target, target.reattachPoint);
+            availableDrones[i].isLeadDrone = (i == 0);
+            Debug.Log("[DroneManager] Assigned drone '" + availableDrones[i].gameObject.name
+                      + "' to pick up '" + target.gameObject.name + "'"
+                      + (i == 0 ? " (LEAD)" : " (ESCORT)"));
+        }
+
         return true;
     }
 
     public void OnDroneFinishedTask(DroneController drone){
-        // Remove the object from set of assigned objects
-        if (drone.assignedTarget != null){
+        // Only the lead drone removes the object from tracking
+        if (drone.assignedTarget != null && drone.isLeadDrone){
             assignedObjects.Remove(drone.assignedTarget);
         }
 
         Debug.Log("[DroneManager] Drone '" + drone.gameObject.name + "' completed its task.");
+        RecalculateOrbitOffsets();
     }
 
     /// Find the closest available drone
@@ -112,6 +154,41 @@ public class DroneManager : MonoBehaviour{
         }
 
         return best;
+    }
+
+    /// Find N closest available drones
+    private List<DroneController> FindClosestAvailableDrones(Vector3 position, int count){
+        List<DroneController> available = new List<DroneController>();
+
+        foreach (var drone in drones){
+            if (drone == null) continue;
+            if (!drone.IsAvailable()) continue;
+            available.Add(drone);
+        }
+
+        // Sort by distance
+        available.Sort((a, b) =>
+            Vector3.Distance(a.transform.position, position)
+            .CompareTo(Vector3.Distance(b.transform.position, position)));
+
+        // Return up to 'count' drones
+        int take = Mathf.Min(count, available.Count);
+        return available.GetRange(0, take);
+    }
+
+    /// Recalculate orbit offsets for drones currently in attack mode
+    public void RecalculateOrbitOffsets(){
+        List<DroneController> attackingDrones = new List<DroneController>();
+        foreach (var drone in drones){
+            if (drone == null) continue;
+            if (drone.IsAvailable() || drone.currentState is DroneAttackState){
+                attackingDrones.Add(drone);
+            }
+        }
+
+        for (int i = 0; i < attackingDrones.Count; i++){
+            attackingDrones[i].orbitAngleOffset = (360f / attackingDrones.Count) * i;
+        }
     }
 
     ///  add drone
