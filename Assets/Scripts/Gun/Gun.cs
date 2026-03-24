@@ -161,6 +161,12 @@ public class Gun : MonoBehaviour
         {
             BossEffectsManager boss = hit.collider.gameObject.GetComponentInParent<BossEffectsManager>();
 
+            // Drone hit
+            DroneStatManager drone = hit.collider.gameObject.GetComponentInParent<DroneStatManager>();
+            if (drone != null){
+                drone.TakeDamage(damage);
+            }
+
             if (boss != null)
             {
                 if (hit.collider.gameObject.layer == 9)
