@@ -67,6 +67,20 @@ public class DroneManager : MonoBehaviour{
                 drones[i].orbitAngleOffset = (360f / drones.Count) * i;
             }
         }
+
+        // Make drones pass through the boss body so they never collide with it
+        if (bossTransform != null){
+            Collider[] bossColliders = bossTransform.GetComponentsInChildren<Collider>();
+            foreach (DroneController drone in drones){
+                if (drone == null) continue;
+                Collider[] droneColliders = drone.GetComponentsInChildren<Collider>();
+                foreach (Collider dc in droneColliders){
+                    foreach (Collider bc in bossColliders){
+                        Physics.IgnoreCollision(dc, bc, true);
+                    }
+                }
+            }
+        }
     }
 
     void Update(){
@@ -202,5 +216,12 @@ public class DroneManager : MonoBehaviour{
     /// Remove a drone from the pool 
     public void UnregisterDrone(DroneController drone){
         drones.Remove(drone);
+    }
+
+    /// Called by DroneStatManager when a drone dies
+    public void OnDroneDestroyed(DroneController drone){
+        assignedObjects.RemoveWhere(obj => obj == null);
+        drones.Remove(drone);
+        RecalculateOrbitOffsets();
     }
 }

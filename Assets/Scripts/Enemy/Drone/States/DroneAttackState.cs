@@ -5,16 +5,44 @@ using UnityEngine;
 public class DroneAttackState : DroneState{
     [Header("State References")]
     [SerializeField] private DroneMoveToTargetState moveToTargetState;
+    [SerializeField] private DroneDashState dashState;
+    [SerializeField] private DroneIdleState idleState;
 
-    [Header("Orbit Settings")]
-    [Tooltip("Distance from the player the drones orbit at.")]
-    public float orbitRadius = 8f;
+    [Header("Detection")]
+    [Tooltip("Player must be within this distance for drones to follow and attack.")]
+    public float detectionRange = 15f;
 
-    [Tooltip("Height above the player the drones hover at.")]
-    public float orbitHeight = 4f;
+    [Header("Formation Settings")]
+    [Tooltip("How far in front of the player the drones position themselves.")]
+    public float forwardDistance = 8f;
 
-    [Tooltip("Orbit speed in degrees per second.")]
-    public float orbitSpeed = 40f;
+    [Tooltip("Left/right spread of the formation.")]
+    public float spreadWidth = 5f;
+
+    [Tooltip("Up/down spread of the formation.")]
+    public float spreadHeight = 3f;
+
+    [Tooltip("Forward/back depth variation within the formation.")]
+    public float spreadDepth = 3f;
+
+    [Tooltip("Base hover height above the player.")]
+    public float baseHeight = 5f;
+
+    [Tooltip("Minimum world-space Y the drone is ever placed at (prevents ground clipping).")]
+    public float minWorldHeight = 3f;
+
+    [Header("Formation Responsiveness")]
+    [Tooltip("How often the formation anchor re-samples player position/forward. Higher = easier to track and shoot drones.")]
+    public float anchorResampleInterval = 0.35f;
+
+    [Tooltip("How quickly drones blend toward the sampled anchor. Lower = less sticky to player camera movement.")]
+    public float anchorLerpSpeed = 5f;
+
+    [Tooltip("Minimum player movement needed before the formation updates its anchor position.")]
+    public float minAnchorMoveDistance = 0.75f;
+
+    [Tooltip("Minimum player turn angle (degrees) needed before the formation updates its facing anchor.")]
+    public float minAnchorTurnAngle = 20f;
 
     [Header("Shooting Settings")]
     [Tooltip("Delay between shots in seconds.")]
@@ -32,12 +60,27 @@ public class DroneAttackState : DroneState{
     [Tooltip("Muzzle flash spawn point. If empty, uses drone transform.")]
     public Transform muzzlePoint;
 
+    [Header("Dash Settings")]
+    [Tooltip("How often (s) the drone performs a dash attack.")]
+    public float dashInterval = 5f;
+
     private float fireTimer;
-    private float currentAngle;
+    private float dashTimer = -1f; // -1 = uninitialised, set on first tick using drone seed
+    private float anchorSampleTimer;
+    private bool anchorInitialized;
+    private Vector3 desiredAnchorPos;
+    private Vector3 desiredAnchorForward;
+    private Vector3 anchorPos;
+    private Vector3 anchorForward;
+    private Vector3 anchorRight;
 
     void Awake(){
         if (moveToTargetState == null)
             moveToTargetState = GetComponent<DroneMoveToTargetState>();
+        if (dashState == null)
+            dashState = GetComponent<DroneDashState>();
+        if (idleState == null)
+            idleState = GetComponent<DroneIdleState>();
     }
 
     public override DroneState Tick(DroneController drone){
@@ -49,49 +92,102 @@ public class DroneAttackState : DroneState{
         // Need a player target to attack
         if (drone.attackTarget == null) return this;
 
-        float detectionRange = 15f;
-        float distToPlayer = Vector3.Distance(drone.transform.position, drone.attackTarget.position);
-        if (distToPlayer <= detectionRange){
-            OrbitPlayer(drone);
-            FacePlayer(drone);
-            ShootAtPlayer(drone);
+        // Stagger initial dash timer per-drone so they don't all dash simultaneously
+        if (dashTimer < 0f)
+            dashTimer = (drone.orbitAngleOffset / 360f) * dashInterval;
+
+        UpdateFormationAnchor(drone);
+
+        // Once activated (attack state), always pursue player
+        PositionInFrontOfPlayer(drone);
+        FacePlayer(drone);
+
+        // Dash atrack
+        ShootAtPlayer(drone);
+
+        if (dashState != null){
+            dashTimer -= Time.fixedDeltaTime;
+            if (dashTimer <= 0f){
+                dashTimer = dashInterval;
+                dashState.BeginDash(drone);
+                return dashState;
+            }
         }
         return this;
     }
 
-    private void OrbitPlayer(DroneController drone){
+    private void UpdateFormationAnchor(DroneController drone){
+        Transform target = drone.attackTarget;
+        if (target == null) return;
+
+        if (!anchorInitialized){
+            Vector3 flatForwardInit = new Vector3(target.forward.x, 0f, target.forward.z);
+            if (flatForwardInit.sqrMagnitude < 0.001f)
+                flatForwardInit = drone.transform.forward;
+
+            desiredAnchorPos = target.position;
+            desiredAnchorForward = flatForwardInit.normalized;
+
+            anchorPos = desiredAnchorPos;
+            anchorForward = desiredAnchorForward;
+            anchorRight = Vector3.Cross(Vector3.up, anchorForward).normalized;
+
+            anchorSampleTimer = anchorResampleInterval;
+            anchorInitialized = true;
+            return;
+        }
+
+        anchorSampleTimer -= Time.fixedDeltaTime;
+        if (anchorSampleTimer <= 0f){
+            anchorSampleTimer = anchorResampleInterval;
+
+            if (Vector3.Distance(target.position, desiredAnchorPos) >= minAnchorMoveDistance)
+                desiredAnchorPos = target.position;
+
+            Vector3 flatForward = new Vector3(target.forward.x, 0f, target.forward.z);
+            if (flatForward.sqrMagnitude < 0.001f)
+                flatForward = anchorForward;
+
+            Vector3 candidateForward = flatForward.normalized;
+            if (Vector3.Angle(desiredAnchorForward, candidateForward) >= minAnchorTurnAngle)
+                desiredAnchorForward = candidateForward;
+        }
+
+        float t = 1f - Mathf.Exp(-anchorLerpSpeed * Time.fixedDeltaTime);
+        anchorPos = Vector3.Lerp(anchorPos, desiredAnchorPos, t);
+        anchorForward = Vector3.Slerp(anchorForward, desiredAnchorForward, t).normalized;
+        anchorRight = Vector3.Cross(Vector3.up, anchorForward).normalized;
+    }
+
+    private void PositionInFrontOfPlayer(DroneController drone){
         if (drone.attackTarget == null) return;
 
-        Transform player = drone.attackTarget;
-        Vector3 playerPos = player.position;
+        // Use orbitAngleOffset as a stable per-drone seed so positions
+        // are fixed each frame but unique per drone.
+        float seed = drone.orbitAngleOffset;
 
-        // Spread drones in a fan in front of the player using their unique orbitAngleOffset.
-        // Map the offset (0-360) to a horizontal spread (-spreadAngle to +spreadAngle),
-        // and a slight vertical stagger so they don't overlap.
-        float spreadAngle = 60f; // total fan width in degrees
-        float normalised = (drone.orbitAngleOffset % 360f) / 360f; // 0..1
-        float horizontalAngle = Mathf.Lerp(-spreadAngle * 0.5f, spreadAngle * 0.5f, normalised);
-        float verticalStagger = Mathf.Sin(normalised * Mathf.PI) * 2f; // gentle arc up/down
+        float offsetX = Mathf.Sin(seed * 0.7f)  * spreadWidth;   // left / right
+        float offsetY = Mathf.Sin(seed * 1.3f)  * spreadHeight;  // up / down
+        float offsetZ = Mathf.Cos(seed * 0.5f)  * spreadDepth;   // depth variation
 
-        // Rotate the player's forward by the horizontal spread angle
-        Quaternion spread = Quaternion.AngleAxis(horizontalAngle, Vector3.up);
-        Vector3 spreadDir = spread * player.forward;
+        // Build position from cached/smoothed anchor so drones are trackable targets
+        Vector3 targetPos = anchorPos
+            + anchorForward * (forwardDistance + offsetZ)
+            + anchorRight   * offsetX
+            + Vector3.up * (baseHeight + offsetY);
 
-        Vector3 targetPos = playerPos
-            + spreadDir * orbitRadius
-            + Vector3.up * (orbitHeight + verticalStagger);
+        // Ensure drones never go below the minimum world height
+        targetPos.y = Mathf.Max(targetPos.y, minWorldHeight);
 
-        drone.MoveToward(targetPos);
+        // skipRotation=true so FacePlayer controls facing
+        drone.MoveToward(targetPos, skipRotation: true);
     }
 
     private void FacePlayer(DroneController drone){
-        Vector3 dirToPlayer = drone.transform.position - drone.attackTarget.transform.position;
+        Vector3 dirToPlayer = drone.attackTarget.transform.position - drone.transform.position;
         dirToPlayer.y = 0f;
         if (dirToPlayer.sqrMagnitude > 0.01f){
-            Quaternion lookRot = Quaternion.LookRotation(dirToPlayer);
-            drone.transform.rotation = Quaternion.Slerp(
-                drone.transform.rotation, lookRot, drone.rotationSpeed * Time.fixedDeltaTime
-            );
+            drone.transform.rotation = Quaternion.LookRotation(-dirToPlayer);
         }
     }
 

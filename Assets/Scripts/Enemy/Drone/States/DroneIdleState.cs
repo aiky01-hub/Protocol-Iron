@@ -39,9 +39,11 @@ public class DroneIdleState : DroneState{
             return moveToTargetState;
         }
 
-        // if a player attack target exists, switch to attack mode(second priority)
+        // if a player attack target exists and they are within range, switch to attack mode
         if (drone.attackTarget != null && attackState != null){
-            return attackState;
+            float dist = Vector3.Distance(drone.transform.position, drone.attackTarget.position);
+            if (dist <= 15f)
+                return attackState;
         }
 
         float distToHome = Vector3.Distance(drone.transform.position, homePosition);
@@ -60,14 +62,16 @@ public class DroneIdleState : DroneState{
     }
 
     private void HoverBob(DroneController drone){
-        // Gentle vertical bobbing using home Y as the fixed base
-        float bob = Mathf.Sin(Time.time * drone.hoverBobFrequency) * drone.hoverBobAmplitude;
-        Vector3 pos = drone.transform.position;
-        float baseY = patrolCenter != null ? patrolCenter.position.y + drone.hoverHeight : homePosition.y;
-        float targetY = baseY + bob;
-
-        pos.y = Mathf.Lerp(pos.y, targetY, 2f * Time.fixedDeltaTime);
-        drone.transform.position = pos;
+        if (drone.droneRigidbody == null) return;
+        float bobVelocity = Mathf.Cos(Time.time * drone.hoverBobFrequency)
+                            * drone.hoverBobAmplitude
+                            * drone.hoverBobFrequency;
+        // Kill horizontal drift, apply only vertical bob
+        Vector3 vel = drone.droneRigidbody.velocity;
+        vel.x = 0f;
+        vel.z = 0f;
+        vel.y = bobVelocity;
+        drone.droneRigidbody.velocity = vel;
     }
 
     private void Orbit(DroneController drone){

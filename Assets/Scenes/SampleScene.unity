@@ -304,7 +304,9 @@ GameObject:
   - component: {fileID: 84332014}
   - component: {fileID: 84332013}
   - component: {fileID: 84332012}
+  - component: {fileID: 84332019}
   - component: {fileID: 84332011}
+  - component: {fileID: 84332018}
   m_Layer: 0
   m_Name: D1
   m_TagString: Untagged
@@ -471,9 +473,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 84332015}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -481,6 +489,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &84332017
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -498,6 +507,38 @@ MonoBehaviour:
   patrolCenter: {fileID: 0}
   patrolRadius: 3
   patrolSpeed: 30
+--- !u!114 &84332018
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84332001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &84332019
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 84332001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &97384189
 GameObject:
   m_ObjectHideFlags: 0
@@ -514,7 +555,9 @@ GameObject:
   - component: {fileID: 97384195}
   - component: {fileID: 97384194}
   - component: {fileID: 97384193}
+  - component: {fileID: 97384201}
   - component: {fileID: 97384192}
+  - component: {fileID: 97384200}
   - component: {fileID: 97384191}
   m_Layer: 0
   m_Name: D5
@@ -620,9 +663,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 97384195}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -630,6 +679,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &97384197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -709,6 +759,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &97384200
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97384189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &97384201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 97384189}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &98082651
 GameObject:
   m_ObjectHideFlags: 0
@@ -1097,6 +1179,7 @@ GameObject:
   - component: {fileID: 99131405}
   - component: {fileID: 99131407}
   - component: {fileID: 99131406}
+  - component: {fileID: 99131408}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -1169,6 +1252,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 99131404}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &99131408
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 99131404}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &143596610
 GameObject:
   m_ObjectHideFlags: 0
@@ -1184,7 +1290,9 @@ GameObject:
   - component: {fileID: 143596617}
   - component: {fileID: 143596616}
   - component: {fileID: 143596615}
+  - component: {fileID: 143596621}
   - component: {fileID: 143596614}
+  - component: {fileID: 143596622}
   - component: {fileID: 143596613}
   - component: {fileID: 143596612}
   m_Layer: 0
@@ -1291,9 +1399,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 143596616}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -1301,6 +1415,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &143596618
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1380,6 +1495,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &143596621
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143596610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &143596622
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 143596610}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &189794761
 GameObject:
   m_ObjectHideFlags: 0
@@ -1768,6 +1915,7 @@ GameObject:
   - component: {fileID: 211934966}
   - component: {fileID: 211934968}
   - component: {fileID: 211934967}
+  - component: {fileID: 211934969}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -1840,6 +1988,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 211934965}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &211934969
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 211934965}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &217258970
 GameObject:
   m_ObjectHideFlags: 0
@@ -2424,6 +2595,7 @@ GameObject:
   - component: {fileID: 299943676}
   - component: {fileID: 299943678}
   - component: {fileID: 299943677}
+  - component: {fileID: 299943679}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -2496,6 +2668,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 299943675}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &299943679
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 299943675}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &313057207
 GameObject:
   m_ObjectHideFlags: 0
@@ -3724,6 +3919,8 @@ GameObject:
   - component: {fileID: 361374055}
   - component: {fileID: 361374054}
   - component: {fileID: 361374053}
+  - component: {fileID: 361374061}
+  - component: {fileID: 361374060}
   - component: {fileID: 361374052}
   - component: {fileID: 361374051}
   m_Layer: 0
@@ -3830,9 +4027,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 361374055}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -3840,6 +4043,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &361374057
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3919,6 +4123,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &361374060
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361374049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &361374061
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 361374049}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!43 &365449264
 Mesh:
   m_ObjectHideFlags: 0
@@ -4890,6 +5126,7 @@ GameObject:
   - component: {fileID: 468456870}
   - component: {fileID: 468456872}
   - component: {fileID: 468456871}
+  - component: {fileID: 468456873}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -4962,6 +5199,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 468456869}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &468456873
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 468456869}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!43 &469620797
 Mesh:
   m_ObjectHideFlags: 0
@@ -5308,7 +5568,9 @@ GameObject:
   - component: {fileID: 539698695}
   - component: {fileID: 539698694}
   - component: {fileID: 539698693}
+  - component: {fileID: 539698701}
   - component: {fileID: 539698692}
+  - component: {fileID: 539698700}
   - component: {fileID: 539698691}
   m_Layer: 0
   m_Name: D2
@@ -5414,9 +5676,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 539698695}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -5424,6 +5692,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &539698697
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5503,6 +5772,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &539698700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539698689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &539698701
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 539698689}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &542542347
 GameObject:
   m_ObjectHideFlags: 0
@@ -5519,6 +5820,8 @@ GameObject:
   - component: {fileID: 542542353}
   - component: {fileID: 542542352}
   - component: {fileID: 542542351}
+  - component: {fileID: 542542359}
+  - component: {fileID: 542542358}
   - component: {fileID: 542542350}
   - component: {fileID: 542542349}
   m_Layer: 0
@@ -5625,9 +5928,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 542542353}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -5635,6 +5944,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &542542355
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5714,6 +6024,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &542542358
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542542347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &542542359
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542542347}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!43 &548217208
 Mesh:
   m_ObjectHideFlags: 0
@@ -5890,6 +6232,7 @@ GameObject:
   - component: {fileID: 579395152}
   - component: {fileID: 579395154}
   - component: {fileID: 579395153}
+  - component: {fileID: 579395155}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -5962,6 +6305,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 579395151}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &579395155
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 579395151}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &591161273
 GameObject:
   m_ObjectHideFlags: 0
@@ -5973,6 +6339,7 @@ GameObject:
   - component: {fileID: 591161274}
   - component: {fileID: 591161276}
   - component: {fileID: 591161275}
+  - component: {fileID: 591161277}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -6045,6 +6412,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 591161273}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &591161277
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 591161273}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &613409479
 GameObject:
   m_ObjectHideFlags: 0
@@ -6056,6 +6446,7 @@ GameObject:
   - component: {fileID: 613409480}
   - component: {fileID: 613409482}
   - component: {fileID: 613409481}
+  - component: {fileID: 613409483}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -6128,6 +6519,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 613409479}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &613409483
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 613409479}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &660781596
 GameObject:
   m_ObjectHideFlags: 0
@@ -6139,6 +6553,7 @@ GameObject:
   - component: {fileID: 660781597}
   - component: {fileID: 660781599}
   - component: {fileID: 660781598}
+  - component: {fileID: 660781600}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -6211,6 +6626,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 660781596}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &660781600
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660781596}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &660914174
 GameObject:
   m_ObjectHideFlags: 0
@@ -6222,6 +6660,7 @@ GameObject:
   - component: {fileID: 660914175}
   - component: {fileID: 660914177}
   - component: {fileID: 660914176}
+  - component: {fileID: 660914178}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -6294,6 +6733,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 660914174}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &660914178
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660914174}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &705507993
 GameObject:
   m_ObjectHideFlags: 0
@@ -6781,6 +7243,8 @@ GameObject:
   - component: {fileID: 764828918}
   - component: {fileID: 764828917}
   - component: {fileID: 764828916}
+  - component: {fileID: 764828924}
+  - component: {fileID: 764828923}
   - component: {fileID: 764828915}
   - component: {fileID: 764828914}
   m_Layer: 0
@@ -6887,9 +7351,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 764828918}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -6897,6 +7367,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &764828920
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6976,6 +7447,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &764828923
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764828912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &764828924
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 764828912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &812989817
 GameObject:
   m_ObjectHideFlags: 0
@@ -7711,6 +8214,8 @@ GameObject:
   - component: {fileID: 850345191}
   - component: {fileID: 850345190}
   - component: {fileID: 850345189}
+  - component: {fileID: 850345197}
+  - component: {fileID: 850345196}
   - component: {fileID: 850345188}
   - component: {fileID: 850345187}
   m_Layer: 0
@@ -7817,9 +8322,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 850345191}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -7827,6 +8338,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &850345193
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7906,6 +8418,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &850345196
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850345185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &850345197
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 850345185}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &886629914
 GameObject:
   m_ObjectHideFlags: 0
@@ -7922,6 +8466,8 @@ GameObject:
   - component: {fileID: 886629920}
   - component: {fileID: 886629919}
   - component: {fileID: 886629918}
+  - component: {fileID: 886629926}
+  - component: {fileID: 886629925}
   - component: {fileID: 886629917}
   - component: {fileID: 886629916}
   m_Layer: 0
@@ -8028,9 +8574,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 886629920}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -8038,6 +8590,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &886629922
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8117,6 +8670,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &886629925
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886629914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &886629926
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 886629914}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &898513416
 GameObject:
   m_ObjectHideFlags: 0
@@ -8179,6 +8764,7 @@ GameObject:
   - component: {fileID: 906805251}
   - component: {fileID: 906805253}
   - component: {fileID: 906805252}
+  - component: {fileID: 906805254}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -8251,6 +8837,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 906805250}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &906805254
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 906805250}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!43 &949675588
 Mesh:
   m_ObjectHideFlags: 0
@@ -9685,6 +10294,8 @@ GameObject:
   - component: {fileID: 1101859071}
   - component: {fileID: 1101859070}
   - component: {fileID: 1101859069}
+  - component: {fileID: 1101859077}
+  - component: {fileID: 1101859076}
   - component: {fileID: 1101859068}
   - component: {fileID: 1101859067}
   m_Layer: 0
@@ -9791,9 +10402,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1101859071}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -9801,6 +10418,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1101859073
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9880,6 +10498,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1101859076
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101859065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1101859077
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1101859065}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!43 &1113979050
 Mesh:
   m_ObjectHideFlags: 0
@@ -10056,6 +10706,7 @@ GameObject:
   - component: {fileID: 1152025529}
   - component: {fileID: 1152025531}
   - component: {fileID: 1152025530}
+  - component: {fileID: 1152025532}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -10128,6 +10779,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1152025528}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1152025532
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1152025528}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &1188791607
 GameObject:
   m_ObjectHideFlags: 0
@@ -10740,6 +11414,8 @@ GameObject:
   - component: {fileID: 1287720536}
   - component: {fileID: 1287720535}
   - component: {fileID: 1287720534}
+  - component: {fileID: 1287720542}
+  - component: {fileID: 1287720541}
   - component: {fileID: 1287720533}
   - component: {fileID: 1287720532}
   m_Layer: 0
@@ -10846,9 +11522,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1287720536}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -10856,6 +11538,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1287720538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10935,6 +11618,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1287720541
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287720530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1287720542
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1287720530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!43 &1294672190
 Mesh:
   m_ObjectHideFlags: 0
@@ -11116,7 +11831,9 @@ GameObject:
   - component: {fileID: 1307761177}
   - component: {fileID: 1307761176}
   - component: {fileID: 1307761175}
+  - component: {fileID: 1307761183}
   - component: {fileID: 1307761174}
+  - component: {fileID: 1307761182}
   - component: {fileID: 1307761173}
   m_Layer: 0
   m_Name: D3
@@ -11222,9 +11939,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1307761177}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -11232,6 +11955,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1307761179
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11311,6 +12035,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1307761182
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307761171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1307761183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1307761171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1320921693
 GameObject:
   m_ObjectHideFlags: 0
@@ -12818,6 +13574,8 @@ GameObject:
   - component: {fileID: 1476792359}
   - component: {fileID: 1476792358}
   - component: {fileID: 1476792357}
+  - component: {fileID: 1476792365}
+  - component: {fileID: 1476792364}
   - component: {fileID: 1476792356}
   - component: {fileID: 1476792355}
   m_Layer: 0
@@ -12924,9 +13682,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1476792359}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -12934,6 +13698,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1476792361
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13013,6 +13778,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1476792364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476792353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1476792365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1476792353}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1481888129
 GameObject:
   m_ObjectHideFlags: 0
@@ -13024,6 +13821,7 @@ GameObject:
   - component: {fileID: 1481888130}
   - component: {fileID: 1481888132}
   - component: {fileID: 1481888131}
+  - component: {fileID: 1481888133}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -13096,6 +13894,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1481888129}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1481888133
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1481888129}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &1531196929
 GameObject:
   m_ObjectHideFlags: 0
@@ -13112,6 +13933,8 @@ GameObject:
   - component: {fileID: 1531196935}
   - component: {fileID: 1531196934}
   - component: {fileID: 1531196933}
+  - component: {fileID: 1531196941}
+  - component: {fileID: 1531196940}
   - component: {fileID: 1531196932}
   - component: {fileID: 1531196931}
   m_Layer: 0
@@ -13218,9 +14041,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1531196935}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -13228,6 +14057,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1531196937
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13307,6 +14137,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1531196940
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531196929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1531196941
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1531196929}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1555441421
 GameObject:
   m_ObjectHideFlags: 0
@@ -13700,6 +14562,8 @@ GameObject:
   - component: {fileID: 1635624335}
   - component: {fileID: 1635624334}
   - component: {fileID: 1635624333}
+  - component: {fileID: 1635624341}
+  - component: {fileID: 1635624340}
   - component: {fileID: 1635624332}
   - component: {fileID: 1635624331}
   m_Layer: 0
@@ -13806,9 +14670,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1635624335}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -13816,6 +14686,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1635624337
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13895,6 +14766,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1635624340
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635624329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1635624341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1635624329}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1651112860
 GameObject:
   m_ObjectHideFlags: 0
@@ -13994,7 +14897,9 @@ GameObject:
   - component: {fileID: 1662228196}
   - component: {fileID: 1662228195}
   - component: {fileID: 1662228194}
+  - component: {fileID: 1662228202}
   - component: {fileID: 1662228193}
+  - component: {fileID: 1662228201}
   - component: {fileID: 1662228192}
   m_Layer: 0
   m_Name: D7
@@ -14100,9 +15005,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1662228196}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -14110,6 +15021,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1662228198
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14189,6 +15101,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1662228201
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662228190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1662228202
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1662228190}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1682853976
 GameObject:
   m_ObjectHideFlags: 0
@@ -14205,6 +15149,8 @@ GameObject:
   - component: {fileID: 1682853982}
   - component: {fileID: 1682853981}
   - component: {fileID: 1682853980}
+  - component: {fileID: 1682853988}
+  - component: {fileID: 1682853987}
   - component: {fileID: 1682853979}
   - component: {fileID: 1682853978}
   m_Layer: 0
@@ -14311,9 +15257,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1682853982}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -14321,6 +15273,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1682853984
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14400,6 +15353,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1682853987
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682853976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1682853988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1682853976}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1684464517
 GameObject:
   m_ObjectHideFlags: 0
@@ -14417,6 +15402,8 @@ GameObject:
   - component: {fileID: 1684464522}
   - component: {fileID: 1684464521}
   - component: {fileID: 1684464520}
+  - component: {fileID: 1684464529}
+  - component: {fileID: 1684464528}
   - component: {fileID: 1684464519}
   m_Layer: 0
   m_Name: D4
@@ -14522,9 +15509,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1684464523}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -14532,6 +15525,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1684464525
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14611,6 +15605,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1684464528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684464517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1684464529
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1684464517}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1701423073
 GameObject:
   m_ObjectHideFlags: 0
@@ -14622,6 +15648,7 @@ GameObject:
   - component: {fileID: 1701423074}
   - component: {fileID: 1701423076}
   - component: {fileID: 1701423075}
+  - component: {fileID: 1701423077}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -14694,6 +15721,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1701423073}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1701423077
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1701423073}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &1719295338
 GameObject:
   m_ObjectHideFlags: 0
@@ -15087,6 +16137,8 @@ GameObject:
   - component: {fileID: 1757355793}
   - component: {fileID: 1757355792}
   - component: {fileID: 1757355791}
+  - component: {fileID: 1757355799}
+  - component: {fileID: 1757355798}
   - component: {fileID: 1757355790}
   - component: {fileID: 1757355789}
   m_Layer: 0
@@ -15193,9 +16245,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 1757355793}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -15203,6 +16261,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &1757355795
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15282,6 +16341,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &1757355798
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757355787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &1757355799
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1757355787}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &1758312933
 GameObject:
   m_ObjectHideFlags: 0
@@ -15293,6 +16384,7 @@ GameObject:
   - component: {fileID: 1758312934}
   - component: {fileID: 1758312936}
   - component: {fileID: 1758312935}
+  - component: {fileID: 1758312937}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -15365,6 +16457,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1758312933}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1758312937
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1758312933}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &1775388235
 GameObject:
   m_ObjectHideFlags: 0
@@ -15407,6 +16522,7 @@ GameObject:
   - component: {fileID: 1802151063}
   - component: {fileID: 1802151065}
   - component: {fileID: 1802151064}
+  - component: {fileID: 1802151066}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -15479,6 +16595,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1802151062}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1802151066
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1802151062}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &1803308151
 GameObject:
   m_ObjectHideFlags: 0
@@ -15950,6 +17089,7 @@ GameObject:
   - component: {fileID: 1863853475}
   - component: {fileID: 1863853477}
   - component: {fileID: 1863853476}
+  - component: {fileID: 1863853478}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -16022,6 +17162,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1863853474}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1863853478
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1863853474}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!43 &1872865094
 Mesh:
   m_ObjectHideFlags: 0
@@ -16905,6 +18068,7 @@ GameObject:
   - component: {fileID: 1929550128}
   - component: {fileID: 1929550130}
   - component: {fileID: 1929550129}
+  - component: {fileID: 1929550131}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -16977,6 +18141,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1929550127}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1929550131
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929550127}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!43 &1950322862
 Mesh:
   m_ObjectHideFlags: 0
@@ -17530,6 +18717,7 @@ GameObject:
   - component: {fileID: 1960002394}
   - component: {fileID: 1960002396}
   - component: {fileID: 1960002395}
+  - component: {fileID: 1960002397}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -17602,6 +18790,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1960002393}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &1960002397
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1960002393}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &2022629799
 GameObject:
   m_ObjectHideFlags: 0
@@ -17618,7 +18829,9 @@ GameObject:
   - component: {fileID: 2022629805}
   - component: {fileID: 2022629804}
   - component: {fileID: 2022629803}
+  - component: {fileID: 2022629811}
   - component: {fileID: 2022629802}
+  - component: {fileID: 2022629810}
   - component: {fileID: 2022629801}
   m_Layer: 0
   m_Name: D6
@@ -17724,9 +18937,15 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   moveToTargetState: {fileID: 2022629805}
-  orbitRadius: 8
-  orbitHeight: 4
-  orbitSpeed: 40
+  dashState: {fileID: 0}
+  idleState: {fileID: 0}
+  detectionRange: 15
+  forwardDistance: 8
+  spreadWidth: 5
+  spreadHeight: 3
+  spreadDepth: 3
+  baseHeight: 2
+  minWorldHeight: 3
   fireRate: 1.5
   fireRange: 20
   damage: 5
@@ -17734,6 +18953,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 0
   muzzlePoint: {fileID: 0}
+  dashInterval: 5
 --- !u!114 &2022629807
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17813,6 +19033,38 @@ Rigidbody:
   m_Interpolate: 1
   m_Constraints: 0
   m_CollisionDetection: 1
+--- !u!114 &2022629810
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022629799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d14126debb4224646aa14c4887c2ef27, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  attackState: {fileID: 0}
+  dashSpeed: 30
+  dashHitDistance: 6
+  dashDamage: 10
+  retreatDistance: 6
+  retreatSpeed: 10
+  retreatDelay: 0.5
+--- !u!114 &2022629811
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2022629799}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46231a464cca67c40b3d4843c8b7bce2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  health: 30
 --- !u!1 &2048338439
 GameObject:
   m_ObjectHideFlags: 0
@@ -17824,6 +19076,7 @@ GameObject:
   - component: {fileID: 2048338440}
   - component: {fileID: 2048338442}
   - component: {fileID: 2048338441}
+  - component: {fileID: 2048338443}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -17896,6 +19149,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2048338439}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &2048338443
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2048338439}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &2073349404
 GameObject:
   m_ObjectHideFlags: 0
@@ -17907,6 +19183,7 @@ GameObject:
   - component: {fileID: 2073349405}
   - component: {fileID: 2073349407}
   - component: {fileID: 2073349406}
+  - component: {fileID: 2073349408}
   m_Layer: 0
   m_Name: Model
   m_TagString: Untagged
@@ -17979,6 +19256,29 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2073349404}
   m_Mesh: {fileID: -8251302285044789390, guid: 5f547da8b4bcfd942a0194818f7fb589, type: 3}
+--- !u!136 &2073349408
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073349404}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.36904484
+  m_Height: 0.4474081
+  m_Direction: 1
+  m_Center: {x: 0, y: 0.22370403, z: 0}
 --- !u!1 &2076476183
 GameObject:
   m_ObjectHideFlags: 0

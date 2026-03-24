@@ -86,6 +86,13 @@ public class DroneController : MonoBehaviour{
         _currentState = startingState;
         droneRigidbody = GetComponent<Rigidbody>();
 
+        // Configure Rigidbody for physics-based flight:
+        // no gravity (drone hovers), freeze rotation
+        if (droneRigidbody != null){
+            droneRigidbody.useGravity = false;
+            droneRigidbody.constraints = RigidbodyConstraints.FreezeRotation;
+        }
+
         // Set up AudioSource
         audioSource = GetComponent<AudioSource>();
         if (audioSource == null)
@@ -123,31 +130,33 @@ public class DroneController : MonoBehaviour{
 
     /// Move the drone toward a world-space position using Rigidbody.MovePosition so physics interactions are respected.
     /// Returns true when within arrivalThreshold.
-    public bool MoveToward(Vector3 targetPosition){
+    public bool MoveToward(Vector3 targetPosition, bool skipRotation = false){
         Vector3 direction = (targetPosition - transform.position);
         float distance = direction.magnitude;
 
-        if (distance <= arrivalThreshold)
+        if (distance <= arrivalThreshold){
+            // Kill velocity when arrived so the drone doesn't drift
+            if (droneRigidbody != null) droneRigidbody.velocity = Vector3.zero;
             return true;
+        }
 
-        Vector3 step = direction.normalized * flySpeed * Time.fixedDeltaTime;
-
-        // Don't overshoot
-        if (step.magnitude > distance)
-            step = direction;
+        // Clamp speed so the drone never overshoots.
+        float speed = Mathf.Min(flySpeed, distance / Time.fixedDeltaTime);
 
         if (droneRigidbody != null){
-            droneRigidbody.MovePosition(transform.position + step);
+            droneRigidbody.velocity = direction.normalized * speed;
         }
         else{
-            transform.position += step;
+            transform.position += direction.normalized * speed * Time.fixedDeltaTime;
         }
 
         // Face movement direction
-        Vector3 lookDir = new Vector3(direction.x, 0f, direction.z);
-        if (lookDir.sqrMagnitude > 0.001f){
-            Quaternion targetRotation = Quaternion.LookRotation(lookDir);
-            transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
+        if (!skipRotation){
+            Vector3 lookDir = new Vector3(direction.x, 0f, direction.z);
+            if (lookDir.sqrMagnitude > 0.001f){
+                Quaternion targetRotation = Quaternion.LookRotation(lookDir);
+                transform.rotation = Quaternion.Slerp(transform.rotation, targetRotation, rotationSpeed * Time.fixedDeltaTime);
+            }
         }
         return false;
     }
