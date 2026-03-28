@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 
 public class Gun : MonoBehaviour
 {
+    public FirstPersonController firstPersonController;
+
     [Header("Action Map")]
     [SerializeField] private InputActionAsset actionMap;
 
@@ -57,6 +59,7 @@ public class Gun : MonoBehaviour
         InitialiseInputActions();
         animator = GetComponent<Animator>();
         currentBulletInMagazine = magazineSize;
+        firstPersonController = FindObjectOfType<FirstPersonController>();
     }
 
     private void Update()
@@ -65,6 +68,7 @@ public class Gun : MonoBehaviour
         {
             StartCoroutine(ShootSequence());
         }
+        firstPersonController.playerUIManager.currentAmmoText.text = currentBulletInMagazine.ToString();
     }
 
     private void onShootPerform(InputAction.CallbackContext context)
