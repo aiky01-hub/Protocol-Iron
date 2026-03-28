@@ -14,7 +14,7 @@ public class DroneAttackState : DroneState{
 
     [Header("Formation Settings")]
     [Tooltip("How far in front of the player the drones position themselves.")]
-    public float forwardDistance = 6.5f;
+    public float forwardDistance = 5f;
 
     [Tooltip("Left/right spread of the formation.")]
     public float spreadWidth = 5f;
