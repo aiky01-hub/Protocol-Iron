@@ -112,14 +112,13 @@ public class DroneStatManager : MonoBehaviour{
                 }
             }
         }
-
         hitFeedbackRoutine = null;
     }
 
     private void CheckForDeath(){
         if (health <= 0){
             health = 0;
-
+    
             if (deathVfxPrefab != null)
                 Instantiate(deathVfxPrefab, transform.position, Quaternion.identity);
 

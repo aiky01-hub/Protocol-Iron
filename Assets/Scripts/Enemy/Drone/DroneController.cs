@@ -1,5 +1,11 @@
 using UnityEngine;
 
+public enum DroneRole{
+    Attacker,
+    BossGuard,
+    Standby
+}
+
 /// controller for a drone.
 /// Holds references to the drones components and its current assignment.
 public class DroneController : MonoBehaviour{
@@ -74,6 +80,7 @@ public class DroneController : MonoBehaviour{
 
     /// Whether this drone is the lead drone in a pickup group.
     [HideInInspector] public bool isLeadDrone;
+    [HideInInspector] public DroneRole role;
 
     // ---- Cached components ----
     [HideInInspector] public Rigidbody droneRigidbody;
