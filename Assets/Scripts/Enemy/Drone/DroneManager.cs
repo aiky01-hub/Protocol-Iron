@@ -98,31 +98,6 @@ public class DroneManager : MonoBehaviour{
         }
     }
 
-    ///  add drone
-    public void RegisterDrone(DroneController drone){
-        if (!drones.Contains(drone)){
-            drones.Add(drone);
-            drone.manager = this;
-            drone.role = DroneRole.Standby;
-            ConfigureDroneForRole(drone);
-
-            if (bossTransform != null){
-                Collider[] bossColliders = bossTransform.GetComponentsInChildren<Collider>();
-                Collider[] droneColliders = drone.GetComponentsInChildren<Collider>();
-                foreach (Collider dc in droneColliders){
-                    foreach (Collider bc in bossColliders){
-                        Physics.IgnoreCollision(dc, bc, true);
-                    }
-                }
-            }
-        }
-    }
-
-    /// Remove a drone from the pool 
-    public void UnregisterDrone(DroneController drone){
-        drones.Remove(drone);
-    }
-
     /// Called by DroneStatManager when a drone dies
     public void OnDroneDestroyed(DroneController drone){
         if (drone == null) return;
@@ -147,7 +122,6 @@ private DroneController GetFirstStandbyDrone(){
         foreach (var drone in drones){
             if (drone == null) continue;
             if (drone.role != DroneRole.Standby) continue;
-            if (!drone.IsAvailable()) continue;
             return drone;
         }
         return null;

@@ -153,16 +153,4 @@ public class DroneController : MonoBehaviour{
         }
     }
     
-    public void ClearAssignment(){
-        if (manager != null)
-            manager.RecalculateOrbitOffsets();
-    }
-
-    public bool IsAvailable(){
-        return true;
-    }
-
-    public string GetCurrentStateName(){
-        return currentState != null ? currentState.GetType().Name : "None";
-    }
 }

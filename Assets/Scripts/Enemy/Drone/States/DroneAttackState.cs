@@ -47,9 +47,6 @@ public class DroneAttackState : DroneState{
     [Tooltip("Maximum range the drone can shoot from.")]
     public float fireRange = 20f;
 
-    [Tooltip("Damage per shot.")]
-    public float damage = 5f;
-
     [Tooltip("Layers the drone's raycast can hit.")]
     public LayerMask hitLayers;
 
@@ -205,9 +202,6 @@ public class DroneAttackState : DroneState{
             Debug.DrawRay(shootFrom.position, direction * hit.distance, Color.red, 0.5f);
             Debug.Log("[DroneAttack] Hit: " + hit.collider.gameObject.name);
 
-            // dmg
-            // IDamagable damagable = hit.collider.GetComponent<IDamagable>();
-            // if (damagable != null) damagable.TakeDamage(damage);
         }
         else{
             Debug.DrawRay(shootFrom.position, direction * fireRange, Color.yellow, 0.5f);
