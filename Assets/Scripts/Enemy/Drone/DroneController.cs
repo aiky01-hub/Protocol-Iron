@@ -38,13 +38,6 @@ public class DroneController : MonoBehaviour{
     [Tooltip("Speed of the idle hover bob.")]
     public float hoverBobFrequency = 2f;
 
-    [Header("Carry Settings")]
-    [Tooltip("Local offset where the carried object is held beneath the drone.")]
-    public Vector3 carryOffset = new Vector3(0f, -1f, 0f);
-
-    [Tooltip("How quickly the carried object lerps into the carry position.")]
-    public float carryLerpSpeed = 10f;
-
     [Header("Audio")]
     [Tooltip("Looping hover/hum sound. Plays continuously while the drone is alive.")]
     public AudioClip hoverSound;
@@ -52,23 +45,10 @@ public class DroneController : MonoBehaviour{
     [Tooltip("Sound played when the drone fires a shot.")]
     public AudioClip shootSound;
 
-    [Tooltip("Sound played when the drone picks up a limb.")]
-    public AudioClip pickupSound;
-
-    [Tooltip("Sound played when the drone drops off a limb.")]
-    public AudioClip dropOffSound;
-
     // ---- Cached components ----
     [HideInInspector] public AudioSource audioSource;
 
     // ---- Runtime state ----
-
-    /// The boss limb assigned to the drone.
-    [HideInInspector] public CarriableObject assignedTarget;
-
-    [HideInInspector] public Transform reattachPoint;
-
-    [HideInInspector] public bool isCarrying;
 
     [HideInInspector] public DroneManager manager;
 
@@ -78,8 +58,6 @@ public class DroneController : MonoBehaviour{
     /// Unique angle offset so drones spread around the player.
     [HideInInspector] public float orbitAngleOffset;
 
-    /// Whether this drone is the lead drone in a pickup group.
-    [HideInInspector] public bool isLeadDrone;
     [HideInInspector] public DroneRole role;
 
     // ---- Cached components ----
@@ -168,52 +146,20 @@ public class DroneController : MonoBehaviour{
         return false;
     }
 
-    /// Attach the assigned limb to this drone.
-    /// Disables the object's Rigidbody and parents it.
-    public void PickUpObject(){
-        if (assignedTarget == null) return;
-
-        assignedTarget.OnPickedUp(this);
-        isCarrying = true;
-        PlaySound(pickupSound);
-    }
-
-    /// Release the limb at the current position.
-    /// Reenables the objects Rigidbody and unparents it.
-    public void DropObject(){
-        if (assignedTarget == null) return;
-
-        assignedTarget.OnDroppedOff(this);
-        isCarrying = false;
-        PlaySound(dropOffSound);
-    }
-
     /// Play a one-shot sound effect on this drone.
     public void PlaySound(AudioClip clip){
         if (clip != null && audioSource != null){
             audioSource.PlayOneShot(clip);
         }
     }
-
-    /// clear the drone's assignment so it returns to idle.
+    
     public void ClearAssignment(){
-        assignedTarget = null;
-        reattachPoint = null;
-        isCarrying = false;
-        isLeadDrone = false;
-
         if (manager != null)
             manager.RecalculateOrbitOffsets();
     }
 
-    /// Assign this drone to pickup a fallen limb
-    public void AssignPickup(CarriableObject target, Transform dropOffPoint){
-        assignedTarget = target;
-        reattachPoint = dropOffPoint;
-    }
-
     public bool IsAvailable(){
-        return assignedTarget == null && !isCarrying;
+        return true;
     }
 
     public string GetCurrentStateName(){

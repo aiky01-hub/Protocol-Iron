@@ -4,7 +4,6 @@ using UnityEngine;
 /// Each drone gets a unique orbit slot from the DroneManager so they form a ring around the player.
 public class DroneAttackState : DroneState{
     [Header("State References")]
-    [SerializeField] private DroneMoveToTargetState moveToTargetState;
     [SerializeField] private DroneDashState dashState;
     [SerializeField] private DroneIdleState idleState;
 
@@ -72,8 +71,6 @@ public class DroneAttackState : DroneState{
     private Vector3 anchorRight;
 
     void Awake(){
-        if (moveToTargetState == null)
-            moveToTargetState = GetComponent<DroneMoveToTargetState>();
         if (dashState == null)
             dashState = GetComponent<DroneDashState>();
         if (idleState == null)
@@ -81,11 +78,6 @@ public class DroneAttackState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        // If assigned to pick up a limb, switch to pickup flow
-        if (drone.assignedTarget != null){
-            return moveToTargetState;
-        }
-
         // Need a player target to attack
         if (drone.attackTarget == null) return this;
 
