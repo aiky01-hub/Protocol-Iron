@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 /// Drones attack the player when no limbs need picking up.
@@ -14,7 +15,7 @@ public class DroneAttackState : DroneState{
 
     [Header("Formation Settings")]
     [Tooltip("How far in front of the player the drones position themselves.")]
-    public float forwardDistance = 8f;
+    public float forwardDistance = 5f;
 
     [Tooltip("Left/right spread of the formation.")]
     public float spreadWidth = 5f;
@@ -52,7 +53,7 @@ public class DroneAttackState : DroneState{
     public float fireRange = 20f;
 
     [Tooltip("Damage per shot.")]
-    public float damage = 5f;
+    public float damage = 0f;
 
     [Tooltip("Layers the drone's raycast can hit.")]
     public LayerMask hitLayers;
@@ -91,6 +92,11 @@ public class DroneAttackState : DroneState{
 
         // Need a player target to attack
         if (drone.attackTarget == null) return this;
+
+        float distToPlayer = Vector3.Distance(drone.transform.position, drone.attackTarget.position);
+        if (distToPlayer > detectionRange){
+            return idleState != null ? idleState : this;
+        }
 
         // Stagger initial dash timer per-drone so they don't all dash simultaneously
         if (dashTimer < 0f)
@@ -210,11 +216,12 @@ public class DroneAttackState : DroneState{
         RaycastHit hit;
         if (Physics.Raycast(shootFrom.position, direction, out hit, fireRange, hitLayers)){
             Debug.DrawRay(shootFrom.position, direction * hit.distance, Color.red, 0.5f);
-            Debug.Log("[DroneAttack] Hit: " + hit.collider.gameObject.name);
-
-            // dmg
-            // IDamagable damagable = hit.collider.GetComponent<IDamagable>();
-            // if (damagable != null) damagable.TakeDamage(damage);
+            
+            FirstPersonController player = hit.collider.GetComponent<FirstPersonController>();
+            if(player != null)
+            {
+                player.TakeDamage(damage);
+            }
         }
         else{
             Debug.DrawRay(shootFrom.position, direction * fireRange, Color.yellow, 0.5f);

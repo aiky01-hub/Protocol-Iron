@@ -11,7 +11,7 @@ public class DroneStatManager : MonoBehaviour{
     private Color[][] originalMaterialBaseColors;
 
     [Header("Health")]
-    public int health = 30;
+    public int health = 5;
 
     [Header("Damage Feedback")]
     [Tooltip("Renderers to flash when damaged. If empty, auto-finds child renderers.")]
@@ -112,14 +112,13 @@ public class DroneStatManager : MonoBehaviour{
                 }
             }
         }
-
         hitFeedbackRoutine = null;
     }
 
     private void CheckForDeath(){
         if (health <= 0){
             health = 0;
-
+    
             if (deathVfxPrefab != null)
                 Instantiate(deathVfxPrefab, transform.position, Quaternion.identity);
 

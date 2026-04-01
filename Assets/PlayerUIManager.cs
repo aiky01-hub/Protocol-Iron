@@ -1,10 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class PlayerUIManager : MonoBehaviour
 {
+    [Header("Crosshair")]
+    public GameObject crosshair;
+
     [Header("Ammo")]
-    public Text currentAmmoText;
+    public TextMeshProUGUI currentAmmoText;
+
+    [Header("Health")]
+    public TextMeshProUGUI currentHealth;
 }

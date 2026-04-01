@@ -21,6 +21,7 @@ public class BossHeadRamCollider : MonoBehaviour
 
             if(player != null)
             {
+                player.TakeDamage(100);
             }
         }
     }

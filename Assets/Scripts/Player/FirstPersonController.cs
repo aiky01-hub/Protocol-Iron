@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class FirstPersonController : MonoBehaviour
 {
@@ -77,6 +78,8 @@ public class FirstPersonController : MonoBehaviour
     private float verticalRotation;
     private float CurrentSpeed;
 
+    public float health = 100;
+
     void Awake()
     {
         playerUIManager = FindObjectOfType<PlayerUIManager>();
@@ -145,6 +148,7 @@ public class FirstPersonController : MonoBehaviour
         checkGrounded();
         ApplyGravity();
         CameraEffects();
+        playerUIManager.currentHealth.text = health.ToString();
     }
 
     private Vector3 CalculateWorldDirection()
@@ -363,5 +367,24 @@ public class FirstPersonController : MonoBehaviour
             WallRun();
             hasWallRun = true;
         }
+    }
+
+    public void TakeDamage(float damage)
+    {
+        health -= damage;
+        checkForDeath();
+    }
+
+    private void checkForDeath()
+    {
+        if (health <= 0)
+        {
+            Die();
+        }
+    }
+
+    private void Die()
+    {
+        SceneManager.LoadScene(SceneManager.GetActiveScene().name);
     }
 }
