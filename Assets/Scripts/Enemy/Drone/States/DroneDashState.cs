@@ -12,9 +12,6 @@ public class DroneDashState : DroneState{
     [Tooltip("How close the drone must get to the player to count as a hit.")]
     public float dashHitDistance = 2f;
 
-    [Tooltip("Damage dealt on a successful dash hit.")]
-    public float dashDamage = 10f;
-
     [Tooltip("How far back the drone retreats after hitting (world units).")]
     public float retreatDistance = 6f;
 
@@ -62,7 +59,6 @@ public class DroneDashState : DroneState{
                 if (!hasDamaged){
                     hasDamaged = true;
                     Debug.Log("[DroneDash] Hit player!");
-                    // TODO: drone.attackTarget.GetComponent<IDamagable>()?.TakeDamage(dashDamage);
                 }
 
                 retreatTarget = drone.transform.position + (-dir.normalized) * retreatDistance;

@@ -14,11 +14,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1172322116248032344}
   - component: {fileID: 223025167841354885}
-  - component: {fileID: 6211069226642003591}
-  - component: {fileID: 1207920630177904696}
-  - component: {fileID: 675514827182664170}
   - component: {fileID: 709507129756392066}
-  - component: {fileID: 4925868530948240908}
   - component: {fileID: 5873325306625705479}
   - component: {fileID: 2512871390148612342}
   m_Layer: 0
@@ -59,49 +55,6 @@ MonoBehaviour:
   patrolCenter: {fileID: 0}
   patrolRadius: 3
   patrolSpeed: 30
---- !u!114 &6211069226642003591
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5666956486808461730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1207920630177904696
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5666956486808461730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &675514827182664170
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5666956486808461730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &709507129756392066
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -114,19 +67,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &4925868530948240908
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5666956486808461730}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
 --- !u!54 &5873325306625705479
 Rigidbody:
   m_ObjectHideFlags: 0

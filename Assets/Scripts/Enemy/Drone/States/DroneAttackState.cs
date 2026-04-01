@@ -4,7 +4,6 @@ using UnityEngine;
 /// Each drone gets a unique orbit slot from the DroneManager so they form a ring around the player.
 public class DroneAttackState : DroneState{
     [Header("State References")]
-    [SerializeField] private DroneMoveToTargetState moveToTargetState;
     [SerializeField] private DroneDashState dashState;
     [SerializeField] private DroneIdleState idleState;
 
@@ -48,9 +47,6 @@ public class DroneAttackState : DroneState{
     [Tooltip("Maximum range the drone can shoot from.")]
     public float fireRange = 20f;
 
-    [Tooltip("Damage per shot.")]
-    public float damage = 5f;
-
     [Tooltip("Layers the drone's raycast can hit.")]
     public LayerMask hitLayers;
 
@@ -72,8 +68,6 @@ public class DroneAttackState : DroneState{
     private Vector3 anchorRight;
 
     void Awake(){
-        if (moveToTargetState == null)
-            moveToTargetState = GetComponent<DroneMoveToTargetState>();
         if (dashState == null)
             dashState = GetComponent<DroneDashState>();
         if (idleState == null)
@@ -81,11 +75,6 @@ public class DroneAttackState : DroneState{
     }
 
     public override DroneState Tick(DroneController drone){
-        // If assigned to pick up a limb, switch to pickup flow
-        if (drone.assignedTarget != null){
-            return moveToTargetState;
-        }
-
         // Need a player target to attack
         if (drone.attackTarget == null) return this;
 
@@ -213,9 +202,6 @@ public class DroneAttackState : DroneState{
             Debug.DrawRay(shootFrom.position, direction * hit.distance, Color.red, 0.5f);
             Debug.Log("[DroneAttack] Hit: " + hit.collider.gameObject.name);
 
-            // dmg
-            // IDamagable damagable = hit.collider.GetComponent<IDamagable>();
-            // if (damagable != null) damagable.TakeDamage(damage);
         }
         else{
             Debug.DrawRay(shootFrom.position, direction * fireRange, Color.yellow, 0.5f);
