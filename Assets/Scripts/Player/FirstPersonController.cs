@@ -7,6 +7,8 @@ using UnityEngine.InputSystem;
 
 public class FirstPersonController : MonoBehaviour
 {
+    public PlayerUIManager playerUIManager;
+
     [Header("Movement Speeds")]
     [SerializeField] private float walkSpeed = 1f;
     [SerializeField] private float sprintSpeed = 1.5f;
@@ -75,6 +77,11 @@ public class FirstPersonController : MonoBehaviour
     private float verticalRotation;
     private float CurrentSpeed;
 
+    void Awake()
+    {
+        playerUIManager = FindObjectOfType<PlayerUIManager>();
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -82,7 +89,6 @@ public class FirstPersonController : MonoBehaviour
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
         startHeight = transform.localScale.y;
-        // Subscribe to jump event
         playerInputHandler.OnJumpPressed += HandleJump;
         normalFov = mainCamera.fieldOfView;
     }
