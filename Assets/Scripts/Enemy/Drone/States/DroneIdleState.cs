@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class DroneIdleState : DroneState{
     [Header("State References")]
-    [SerializeField] private DroneMoveToTargetState moveToTargetState;
     [SerializeField] private DroneAttackState attackState;
 
     [Header("Hover Patrol (optional)")]
@@ -20,8 +19,6 @@ public class DroneIdleState : DroneState{
     private bool homeSet = false;
 
     void Awake(){
-        if (moveToTargetState == null)
-            moveToTargetState = GetComponent<DroneMoveToTargetState>();
         if (attackState == null)
             attackState = GetComponent<DroneAttackState>();
     }
@@ -32,11 +29,6 @@ public class DroneIdleState : DroneState{
         if (!homeSet){
             homePosition = drone.transform.position;
             homeSet = true;
-        }
-
-        // if a limb has been assigned, go pick it up(highest priority)
-        if (drone.assignedTarget != null){
-            return moveToTargetState;
         }
 
         // if a player attack target exists and they are within range, switch to attack mode

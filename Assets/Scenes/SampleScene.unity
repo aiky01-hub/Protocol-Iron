@@ -512,10 +512,6 @@ GameObject:
   - component: {fileID: 84332010}
   - component: {fileID: 84332017}
   - component: {fileID: 84332016}
-  - component: {fileID: 84332015}
-  - component: {fileID: 84332014}
-  - component: {fileID: 84332013}
-  - component: {fileID: 84332012}
   - component: {fileID: 84332019}
   - component: {fileID: 84332011}
   - component: {fileID: 84332018}
@@ -562,7 +558,7 @@ Transform:
   m_GameObject: {fileID: 84332001}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.132, y: 12.402, z: 34.61}
+  m_LocalPosition: {x: 10.132, y: 12.402, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -604,6 +600,7 @@ MonoBehaviour:
   orbitAngleOffset: 0
   isLeadDrone: 0
   role: 0
+  role: 0
   droneRigidbody: {fileID: 0}
 --- !u!114 &84332011
 MonoBehaviour:
@@ -617,62 +614,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &84332012
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84332001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &84332013
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84332001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &84332014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84332001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &84332015
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 84332001}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &84332016
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -689,12 +630,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -777,11 +721,7 @@ GameObject:
   - component: {fileID: 97384198}
   - component: {fileID: 97384197}
   - component: {fileID: 97384196}
-  - component: {fileID: 97384195}
-  - component: {fileID: 97384194}
-  - component: {fileID: 97384193}
   - component: {fileID: 97384201}
-  - component: {fileID: 97384192}
   - component: {fileID: 97384200}
   - component: {fileID: 97384191}
   m_Layer: 0
@@ -800,7 +740,7 @@ Transform:
   m_GameObject: {fileID: 97384189}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 10.9, y: 13.4, z: 34.61}
+  m_LocalPosition: {x: 10.9, y: 13.4, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -819,62 +759,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &97384192
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97384189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &97384193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97384189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &97384194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97384189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &97384195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 97384189}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &97384196
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -891,12 +775,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -960,6 +847,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &97384199
@@ -1149,12 +1037,8 @@ GameObject:
   - component: {fileID: 143596619}
   - component: {fileID: 143596618}
   - component: {fileID: 143596617}
-  - component: {fileID: 143596616}
-  - component: {fileID: 143596615}
   - component: {fileID: 143596621}
-  - component: {fileID: 143596614}
   - component: {fileID: 143596622}
-  - component: {fileID: 143596613}
   - component: {fileID: 143596612}
   m_Layer: 0
   m_Name: D10
@@ -1172,7 +1056,7 @@ Transform:
   m_GameObject: {fileID: 143596610}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.86, y: 12.5, z: 34.61}
+  m_LocalPosition: {x: 11.86, y: 12.5, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -1191,62 +1075,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &143596613
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143596610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &143596614
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143596610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &143596615
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143596610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &143596616
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 143596610}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &143596617
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1263,12 +1091,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -1332,6 +1163,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &143596620
@@ -2660,12 +2492,8 @@ GameObject:
   - component: {fileID: 361374058}
   - component: {fileID: 361374057}
   - component: {fileID: 361374056}
-  - component: {fileID: 361374055}
-  - component: {fileID: 361374054}
-  - component: {fileID: 361374053}
   - component: {fileID: 361374061}
   - component: {fileID: 361374060}
-  - component: {fileID: 361374052}
   - component: {fileID: 361374051}
   m_Layer: 0
   m_Name: D20
@@ -2683,7 +2511,7 @@ Transform:
   m_GameObject: {fileID: 361374049}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.72, y: 11.5, z: 34.61}
+  m_LocalPosition: {x: 11.72, y: 11.5, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -2702,62 +2530,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &361374052
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361374049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &361374053
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361374049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &361374054
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361374049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &361374055
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 361374049}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &361374056
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2774,12 +2546,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -2843,6 +2618,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &361374059
@@ -3066,11 +2842,7 @@ GameObject:
   - component: {fileID: 539698698}
   - component: {fileID: 539698697}
   - component: {fileID: 539698696}
-  - component: {fileID: 539698695}
-  - component: {fileID: 539698694}
-  - component: {fileID: 539698693}
   - component: {fileID: 539698701}
-  - component: {fileID: 539698692}
   - component: {fileID: 539698700}
   - component: {fileID: 539698691}
   m_Layer: 0
@@ -3089,7 +2861,7 @@ Transform:
   m_GameObject: {fileID: 539698689}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.952, y: 11.5, z: 34.61}
+  m_LocalPosition: {x: 9.952, y: 11.5, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3108,62 +2880,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &539698692
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 539698689}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &539698693
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 539698689}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &539698694
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 539698689}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &539698695
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 539698689}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &539698696
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3180,12 +2896,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -3249,6 +2968,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &539698699
@@ -3331,12 +3051,8 @@ GameObject:
   - component: {fileID: 542542356}
   - component: {fileID: 542542355}
   - component: {fileID: 542542354}
-  - component: {fileID: 542542353}
-  - component: {fileID: 542542352}
-  - component: {fileID: 542542351}
   - component: {fileID: 542542359}
   - component: {fileID: 542542358}
-  - component: {fileID: 542542350}
   - component: {fileID: 542542349}
   m_Layer: 0
   m_Name: D11
@@ -3354,7 +3070,7 @@ Transform:
   m_GameObject: {fileID: 542542347}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.97, y: 10.47, z: 34.61}
+  m_LocalPosition: {x: 11.97, y: 10.47, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -3373,62 +3089,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &542542350
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542542347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &542542351
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542542347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &542542352
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542542347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &542542353
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542542347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &542542354
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3445,12 +3105,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -3514,6 +3177,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &542542357
@@ -5384,12 +5048,8 @@ GameObject:
   - component: {fileID: 764828921}
   - component: {fileID: 764828920}
   - component: {fileID: 764828919}
-  - component: {fileID: 764828918}
-  - component: {fileID: 764828917}
-  - component: {fileID: 764828916}
   - component: {fileID: 764828924}
   - component: {fileID: 764828923}
-  - component: {fileID: 764828915}
   - component: {fileID: 764828914}
   m_Layer: 0
   m_Name: D19
@@ -5407,7 +5067,7 @@ Transform:
   m_GameObject: {fileID: 764828912}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.44, y: 10.62, z: 34.61}
+  m_LocalPosition: {x: 14.44, y: 10.62, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -5426,62 +5086,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &764828915
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764828912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &764828916
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764828912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &764828917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764828912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &764828918
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 764828912}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &764828919
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5498,12 +5102,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -5567,6 +5174,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &764828922
@@ -5672,6 +5280,8 @@ MonoBehaviour:
   maxDetectionRange: 50
   bossTransform: {fileID: 4587755517977919}
   dronesPerLimb: 5
+  attackerGroupSize: 5
+  bossGuardGroupSize: 5
   attackerGroupSize: 5
   bossGuardGroupSize: 5
 --- !u!4 &812989819
@@ -6340,12 +5950,8 @@ GameObject:
   - component: {fileID: 850345194}
   - component: {fileID: 850345193}
   - component: {fileID: 850345192}
-  - component: {fileID: 850345191}
-  - component: {fileID: 850345190}
-  - component: {fileID: 850345189}
   - component: {fileID: 850345197}
   - component: {fileID: 850345196}
-  - component: {fileID: 850345188}
   - component: {fileID: 850345187}
   m_Layer: 0
   m_Name: D16
@@ -6363,7 +5969,7 @@ Transform:
   m_GameObject: {fileID: 850345185}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.22, y: 13.63, z: 34.61}
+  m_LocalPosition: {x: 14.22, y: 13.63, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6382,62 +5988,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &850345188
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 850345185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &850345189
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 850345185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &850345190
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 850345185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &850345191
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 850345185}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &850345192
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6454,12 +6004,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -6523,6 +6076,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &850345195
@@ -6605,12 +6159,8 @@ GameObject:
   - component: {fileID: 886629923}
   - component: {fileID: 886629922}
   - component: {fileID: 886629921}
-  - component: {fileID: 886629920}
-  - component: {fileID: 886629919}
-  - component: {fileID: 886629918}
   - component: {fileID: 886629926}
   - component: {fileID: 886629925}
-  - component: {fileID: 886629917}
   - component: {fileID: 886629916}
   m_Layer: 0
   m_Name: D12
@@ -6628,7 +6178,7 @@ Transform:
   m_GameObject: {fileID: 886629914}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.88, y: 13.51, z: 34.61}
+  m_LocalPosition: {x: 12.88, y: 13.51, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -6647,62 +6197,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &886629917
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 886629914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &886629918
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 886629914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &886629919
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 886629914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &886629920
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 886629914}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &886629921
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6719,12 +6213,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -6788,6 +6285,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &886629924
@@ -8087,12 +7585,8 @@ GameObject:
   - component: {fileID: 1101859074}
   - component: {fileID: 1101859073}
   - component: {fileID: 1101859072}
-  - component: {fileID: 1101859071}
-  - component: {fileID: 1101859070}
-  - component: {fileID: 1101859069}
   - component: {fileID: 1101859077}
   - component: {fileID: 1101859076}
-  - component: {fileID: 1101859068}
   - component: {fileID: 1101859067}
   m_Layer: 0
   m_Name: D18
@@ -8110,7 +7604,7 @@ Transform:
   m_GameObject: {fileID: 1101859065}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.45, y: 11.74, z: 34.61}
+  m_LocalPosition: {x: 14.45, y: 11.74, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -8129,62 +7623,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1101859068
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101859065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1101859069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101859065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1101859070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101859065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1101859071
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1101859065}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1101859072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8201,12 +7639,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -8270,6 +7711,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1101859075
@@ -9220,12 +8662,8 @@ GameObject:
   - component: {fileID: 1287720539}
   - component: {fileID: 1287720538}
   - component: {fileID: 1287720537}
-  - component: {fileID: 1287720536}
-  - component: {fileID: 1287720535}
-  - component: {fileID: 1287720534}
   - component: {fileID: 1287720542}
   - component: {fileID: 1287720541}
-  - component: {fileID: 1287720533}
   - component: {fileID: 1287720532}
   m_Layer: 0
   m_Name: D9
@@ -9243,7 +8681,7 @@ Transform:
   m_GameObject: {fileID: 1287720530}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.69, y: 13.42, z: 34.61}
+  m_LocalPosition: {x: 11.69, y: 13.42, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9262,62 +8700,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1287720533
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287720530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1287720534
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287720530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1287720535
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287720530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1287720536
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1287720530}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1287720537
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9334,12 +8716,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -9403,6 +8788,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1287720540
@@ -9650,11 +9036,7 @@ GameObject:
   - component: {fileID: 1307761180}
   - component: {fileID: 1307761179}
   - component: {fileID: 1307761178}
-  - component: {fileID: 1307761177}
-  - component: {fileID: 1307761176}
-  - component: {fileID: 1307761175}
   - component: {fileID: 1307761183}
-  - component: {fileID: 1307761174}
   - component: {fileID: 1307761182}
   - component: {fileID: 1307761173}
   m_Layer: 0
@@ -9673,7 +9055,7 @@ Transform:
   m_GameObject: {fileID: 1307761171}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.956, y: 10.579, z: 34.61}
+  m_LocalPosition: {x: 9.956, y: 10.579, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -9692,62 +9074,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1307761174
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307761171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1307761175
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307761171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1307761176
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307761171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1307761177
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1307761171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1307761178
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9764,12 +9090,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -9833,6 +9162,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1307761181
@@ -11489,12 +10819,8 @@ GameObject:
   - component: {fileID: 1476792362}
   - component: {fileID: 1476792361}
   - component: {fileID: 1476792360}
-  - component: {fileID: 1476792359}
-  - component: {fileID: 1476792358}
-  - component: {fileID: 1476792357}
   - component: {fileID: 1476792365}
   - component: {fileID: 1476792364}
-  - component: {fileID: 1476792356}
   - component: {fileID: 1476792355}
   m_Layer: 0
   m_Name: D15
@@ -11512,7 +10838,7 @@ Transform:
   m_GameObject: {fileID: 1476792353}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.01, y: 10.53, z: 34.61}
+  m_LocalPosition: {x: 13.01, y: 10.53, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11531,62 +10857,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1476792356
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1476792353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1476792357
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1476792353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1476792358
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1476792353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1476792359
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1476792353}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1476792360
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11603,12 +10873,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -11672,6 +10945,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1476792363
@@ -11861,12 +11135,8 @@ GameObject:
   - component: {fileID: 1531196938}
   - component: {fileID: 1531196937}
   - component: {fileID: 1531196936}
-  - component: {fileID: 1531196935}
-  - component: {fileID: 1531196934}
-  - component: {fileID: 1531196933}
   - component: {fileID: 1531196941}
   - component: {fileID: 1531196940}
-  - component: {fileID: 1531196932}
   - component: {fileID: 1531196931}
   m_Layer: 0
   m_Name: D17
@@ -11884,7 +11154,7 @@ Transform:
   m_GameObject: {fileID: 1531196929}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 14.35, y: 12.77, z: 34.61}
+  m_LocalPosition: {x: 14.35, y: 12.77, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -11903,62 +11173,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1531196932
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531196929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1531196933
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531196929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1531196934
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531196929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1531196935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1531196929}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1531196936
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11975,12 +11189,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -12044,6 +11261,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1531196939
@@ -12668,12 +11886,8 @@ GameObject:
   - component: {fileID: 1635624338}
   - component: {fileID: 1635624337}
   - component: {fileID: 1635624336}
-  - component: {fileID: 1635624335}
-  - component: {fileID: 1635624334}
-  - component: {fileID: 1635624333}
   - component: {fileID: 1635624341}
   - component: {fileID: 1635624340}
-  - component: {fileID: 1635624332}
   - component: {fileID: 1635624331}
   m_Layer: 0
   m_Name: D8
@@ -12691,7 +11905,7 @@ Transform:
   m_GameObject: {fileID: 1635624329}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.19, y: 10.56, z: 34.61}
+  m_LocalPosition: {x: 11.19, y: 10.56, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -12710,62 +11924,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1635624332
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635624329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1635624333
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635624329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1635624334
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635624329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1635624335
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1635624329}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1635624336
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -12782,12 +11940,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -12851,6 +12012,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1635624339
@@ -13016,11 +12178,7 @@ GameObject:
   - component: {fileID: 1662228199}
   - component: {fileID: 1662228198}
   - component: {fileID: 1662228197}
-  - component: {fileID: 1662228196}
-  - component: {fileID: 1662228195}
-  - component: {fileID: 1662228194}
   - component: {fileID: 1662228202}
-  - component: {fileID: 1662228193}
   - component: {fileID: 1662228201}
   - component: {fileID: 1662228192}
   m_Layer: 0
@@ -13039,7 +12197,7 @@ Transform:
   m_GameObject: {fileID: 1662228190}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.03, y: 11.5, z: 34.61}
+  m_LocalPosition: {x: 11.03, y: 11.5, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13058,62 +12216,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1662228193
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662228190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1662228194
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662228190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1662228195
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662228190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1662228196
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1662228190}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1662228197
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13130,12 +12232,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -13199,6 +12304,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1662228200
@@ -13281,12 +12387,8 @@ GameObject:
   - component: {fileID: 1682853985}
   - component: {fileID: 1682853984}
   - component: {fileID: 1682853983}
-  - component: {fileID: 1682853982}
-  - component: {fileID: 1682853981}
-  - component: {fileID: 1682853980}
   - component: {fileID: 1682853988}
   - component: {fileID: 1682853987}
-  - component: {fileID: 1682853979}
   - component: {fileID: 1682853978}
   m_Layer: 0
   m_Name: D13
@@ -13304,7 +12406,7 @@ Transform:
   m_GameObject: {fileID: 1682853976}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 12.91, y: 12.59, z: 34.61}
+  m_LocalPosition: {x: 12.91, y: 12.59, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13323,62 +12425,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1682853979
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1682853976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1682853980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1682853976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1682853981
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1682853976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1682853982
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1682853976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1682853983
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13395,12 +12441,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -13464,6 +12513,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1682853986
@@ -13546,10 +12596,6 @@ GameObject:
   - component: {fileID: 1684464526}
   - component: {fileID: 1684464525}
   - component: {fileID: 1684464524}
-  - component: {fileID: 1684464523}
-  - component: {fileID: 1684464522}
-  - component: {fileID: 1684464521}
-  - component: {fileID: 1684464520}
   - component: {fileID: 1684464529}
   - component: {fileID: 1684464528}
   - component: {fileID: 1684464519}
@@ -13569,7 +12615,7 @@ Transform:
   m_GameObject: {fileID: 1684464517}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 9.91, y: 13.36, z: 34.61}
+  m_LocalPosition: {x: 9.91, y: 13.36, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -13588,62 +12634,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1684464520
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1684464517}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &1684464521
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1684464517}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &1684464522
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1684464517}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &1684464523
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1684464517}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &1684464524
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -13660,12 +12650,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -13729,6 +12722,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1684464527
@@ -14715,32 +13709,36 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1757355788
-Transform:
+--- !u!224 &1722419957
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1757355787}
-  serializedVersion: 2
+  m_GameObject: {fileID: 1722419956}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 12.98, y: 11.63, z: 34.61}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 591161274}
-  m_Father: {fileID: 812989819}
+  - {fileID: 2051534051}
+  m_Father: {fileID: 1909385159}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1757355789
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 705, y: -415}
+  m_SizeDelta: {x: -1720, y: -980}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1722419958
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1757355787}
+  m_GameObject: {fileID: 1722419956}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &1757355790
@@ -14815,12 +13813,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -14884,6 +13885,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &1757355797
@@ -17052,11 +16054,7 @@ GameObject:
   - component: {fileID: 2022629808}
   - component: {fileID: 2022629807}
   - component: {fileID: 2022629806}
-  - component: {fileID: 2022629805}
-  - component: {fileID: 2022629804}
-  - component: {fileID: 2022629803}
   - component: {fileID: 2022629811}
-  - component: {fileID: 2022629802}
   - component: {fileID: 2022629810}
   - component: {fileID: 2022629801}
   m_Layer: 0
@@ -17075,7 +16073,7 @@ Transform:
   m_GameObject: {fileID: 2022629799}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 11.01, y: 12.46, z: 34.61}
+  m_LocalPosition: {x: 11.01, y: 12.46, z: 40}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -17094,62 +16092,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 304237cea76d72345b2ad2280844c1e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &2022629802
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022629799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4389333e8df460c4a8376895399f4c99, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  dropOffState: {fileID: 0}
-  idleState: {fileID: 0}
---- !u!114 &2022629803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022629799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 601a0f61726630d42885321c683ebc89, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  returnState: {fileID: 0}
-  idleState: {fileID: 0}
-  pickupReachDistance: 1.5
---- !u!114 &2022629804
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022629799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e538c34e736e1314ca0cba39bd9611cc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  idleState: {fileID: 0}
---- !u!114 &2022629805
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2022629799}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 64cae986804a0d345a4cdcc6c1f6d19f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  pickUpState: {fileID: 0}
-  idleState: {fileID: 0}
 --- !u!114 &2022629806
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -17166,12 +16108,15 @@ MonoBehaviour:
   dashState: {fileID: 0}
   idleState: {fileID: 0}
   detectionRange: 15
-  forwardDistance: 8
+  forwardDistance: 5
   spreadWidth: 5
   spreadHeight: 3
-  spreadDepth: 3
   baseHeight: 2
   minWorldHeight: 3
+  anchorResampleInterval: 0.35
+  anchorLerpSpeed: 5
+  minAnchorMoveDistance: 0.75
+  minAnchorTurnAngle: 20
   anchorResampleInterval: 0.35
   anchorLerpSpeed: 5
   minAnchorMoveDistance: 0.75
@@ -17235,6 +16180,7 @@ MonoBehaviour:
   attackTarget: {fileID: 0}
   orbitAngleOffset: 0
   isLeadDrone: 0
+  role: 0
   role: 0
   droneRigidbody: {fileID: 0}
 --- !u!54 &2022629809
