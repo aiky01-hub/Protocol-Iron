@@ -22,9 +22,6 @@ public class DroneAttackState : DroneState{
     [Tooltip("Up/down spread of the formation.")]
     public float spreadHeight = 3f;
 
-    [Tooltip("Forward/back depth variation within the formation.")]
-    public float spreadDepth = 3f;
-
     [Tooltip("Base hover height above the player.")]
     public float baseHeight = 5f;
 
@@ -173,11 +170,10 @@ public class DroneAttackState : DroneState{
 
         float offsetX = Mathf.Sin(seed * 0.7f)  * spreadWidth;   // left / right
         float offsetY = Mathf.Sin(seed * 1.3f)  * spreadHeight;  // up / down
-        float offsetZ = Mathf.Cos(seed * 0.5f)  * spreadDepth;   // depth variation
 
         // Build position from cached/smoothed anchor so drones are trackable targets
         Vector3 targetPos = anchorPos
-            + anchorForward * (forwardDistance + offsetZ)
+            + anchorForward * forwardDistance
             + anchorRight   * offsetX
             + Vector3.up * (baseHeight + offsetY);
 
