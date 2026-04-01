@@ -14,16 +14,13 @@ public class DroneAttackState : DroneState{
 
     [Header("Formation Settings")]
     [Tooltip("How far in front of the player the drones position themselves.")]
-    public float forwardDistance = 8f;
+    public float forwardDistance = 5f;
 
     [Tooltip("Left/right spread of the formation.")]
     public float spreadWidth = 5f;
 
     [Tooltip("Up/down spread of the formation.")]
     public float spreadHeight = 3f;
-
-    [Tooltip("Forward/back depth variation within the formation.")]
-    public float spreadDepth = 3f;
 
     [Tooltip("Base hover height above the player.")]
     public float baseHeight = 5f;
@@ -91,6 +88,11 @@ public class DroneAttackState : DroneState{
 
         // Need a player target to attack
         if (drone.attackTarget == null) return this;
+
+        float distToPlayer = Vector3.Distance(drone.transform.position, drone.attackTarget.position);
+        if (distToPlayer > detectionRange){
+            return idleState != null ? idleState : this;
+        }
 
         // Stagger initial dash timer per-drone so they don't all dash simultaneously
         if (dashTimer < 0f)
@@ -168,11 +170,10 @@ public class DroneAttackState : DroneState{
 
         float offsetX = Mathf.Sin(seed * 0.7f)  * spreadWidth;   // left / right
         float offsetY = Mathf.Sin(seed * 1.3f)  * spreadHeight;  // up / down
-        float offsetZ = Mathf.Cos(seed * 0.5f)  * spreadDepth;   // depth variation
 
         // Build position from cached/smoothed anchor so drones are trackable targets
         Vector3 targetPos = anchorPos
-            + anchorForward * (forwardDistance + offsetZ)
+            + anchorForward * forwardDistance
             + anchorRight   * offsetX
             + Vector3.up * (baseHeight + offsetY);
 

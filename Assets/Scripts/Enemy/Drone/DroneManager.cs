@@ -31,7 +31,15 @@ public class DroneManager : MonoBehaviour{
     [Tooltip("How many drones to send per fallen limb.")]
     public int dronesPerLimb = 4;
 
+    [Header("Role Group Sizes")]
+    [Tooltip("Number of drones that attack the player.")]
+    public int attackerGroupSize = 5;
+
+    [Tooltip("Number of drones that hover around boss and handle pickups.")]
+    public int bossGuardGroupSize = 5;
+
     private float scanTimer;
+    private bool emergencyBossGuardAggroActivated;
 
     // Track already assigned objects
     private HashSet<CarriableObject> assignedObjects = new HashSet<CarriableObject>();
@@ -58,15 +66,23 @@ public class DroneManager : MonoBehaviour{
             }
         }
 
-        // Register manager on all drones and assign attack targets
+        // Register manager and assign initial roles
         for (int i = 0; i < drones.Count; i++){
             if (drones[i] != null){
                 drones[i].manager = this;
-                drones[i].attackTarget = playerTarget;
-                // Spread drones evenly around the player
-                drones[i].orbitAngleOffset = (360f / drones.Count) * i;
+
+                if (i < attackerGroupSize)
+                    drones[i].role = DroneRole.Attacker;
+                else if (i < attackerGroupSize + bossGuardGroupSize)
+                    drones[i].role = DroneRole.BossGuard;
+                else
+                    drones[i].role = DroneRole.Standby;
+
+                ConfigureDroneForRole(drones[i]);
             }
         }
+
+        RecalculateOrbitOffsets();
 
         // Make drones pass through the boss body so they never collide with it
         if (bossTransform != null){
@@ -84,6 +100,8 @@ public class DroneManager : MonoBehaviour{
     }
 
     void Update(){
+        TryActivateEmergencyBossGuardAggro();
+
         if (!autoDetectFallenLimbs) return;
 
         scanTimer -= Time.deltaTime;
@@ -118,7 +136,7 @@ public class DroneManager : MonoBehaviour{
         if (target == null) return false;
         if (target.isAssigned || target.isBeingCarried) return false;
 
-        // Find multiple available drones sorted by distance
+        // Find multiple available BOSS-GUARD drones sorted by distance
         List<DroneController> availableDrones = FindClosestAvailableDrones(target.transform.position, dronesPerLimb);
         if (availableDrones.Count == 0){
             Debug.LogWarning("[DroneManager] No available drones to pick up: " + target.gameObject.name);
@@ -177,6 +195,7 @@ public class DroneManager : MonoBehaviour{
         foreach (var drone in drones){
             if (drone == null) continue;
             if (!drone.IsAvailable()) continue;
+            if (drone.role != DroneRole.BossGuard) continue;
             available.Add(drone);
         }
 
@@ -195,7 +214,7 @@ public class DroneManager : MonoBehaviour{
         List<DroneController> attackingDrones = new List<DroneController>();
         foreach (var drone in drones){
             if (drone == null) continue;
-            if (drone.IsAvailable() || drone.currentState is DroneAttackState){
+            if (drone.role == DroneRole.Attacker){
                 attackingDrones.Add(drone);
             }
         }
@@ -210,6 +229,18 @@ public class DroneManager : MonoBehaviour{
         if (!drones.Contains(drone)){
             drones.Add(drone);
             drone.manager = this;
+            drone.role = DroneRole.Standby;
+            ConfigureDroneForRole(drone);
+
+            if (bossTransform != null){
+                Collider[] bossColliders = bossTransform.GetComponentsInChildren<Collider>();
+                Collider[] droneColliders = drone.GetComponentsInChildren<Collider>();
+                foreach (Collider dc in droneColliders){
+                    foreach (Collider bc in bossColliders){
+                        Physics.IgnoreCollision(dc, bc, true);
+                    }
+                }
+            }
         }
     }
 
@@ -220,8 +251,104 @@ public class DroneManager : MonoBehaviour{
 
     /// Called by DroneStatManager when a drone dies
     public void OnDroneDestroyed(DroneController drone){
+        if (drone == null) return;
+
+        DroneRole deadRole = drone.role;
+
+        // If drone was handling/assigned a limb, release for reassignment.
+        if (drone.assignedTarget != null){
+            CarriableObject target = drone.assignedTarget;
+            target.isAssigned = false;
+            target.isBeingCarried = false;
+            assignedObjects.Remove(target);
+        }
+
         assignedObjects.RemoveWhere(obj => obj == null);
         drones.Remove(drone);
+
+        // Promote one standby drone into the dead drone's group.
+        if (deadRole == DroneRole.Attacker || deadRole == DroneRole.BossGuard){
+            DroneController replacement = GetFirstStandbyDrone();
+            if (replacement != null){
+                replacement.role = deadRole;
+                ConfigureDroneForRole(replacement);
+            }
+        }
+
         RecalculateOrbitOffsets();
+    }
+
+private DroneController GetFirstStandbyDrone(){
+        foreach (var drone in drones){
+            if (drone == null) continue;
+            if (drone.role != DroneRole.Standby) continue;
+            if (!drone.IsAvailable()) continue;
+            return drone;
+        }
+        return null;
+    }
+
+    private void ConfigureDroneForRole(DroneController drone){
+        if (drone == null) return;
+
+        DroneIdleState idle = drone.GetComponent<DroneIdleState>();
+
+        if (drone.role == DroneRole.Attacker){
+            drone.attackTarget = playerTarget;
+            if (idle != null) idle.patrolCenter = null;
+        }
+        else if (drone.role == DroneRole.BossGuard){
+            drone.attackTarget = null;
+            if (idle != null) idle.patrolCenter = bossTransform;
+        }
+        else{
+            drone.attackTarget = null;
+            if (idle != null) idle.patrolCenter = null;
+        }
+    }
+
+    /// If all non-bossguard drones are dead or the boss is dead, convert all surviving bossguards into attackers.
+    private void TryActivateEmergencyBossGuardAggro(){
+        if (emergencyBossGuardAggroActivated) return;
+
+        int attackerCount = 0;
+        int standbyCount = 0;
+        int bossGuardCount = 0;
+
+        foreach (var drone in drones){
+            if (drone == null) continue;
+
+            if (drone.role == DroneRole.Attacker) attackerCount++;
+            else if (drone.role == DroneRole.Standby) standbyCount++;
+            else if (drone.role == DroneRole.BossGuard) bossGuardCount++;
+        }
+
+        bool bossDead = IsBossDead();
+
+        // boss dead, or all non-bossguard drones are dead.
+        if (bossGuardCount > 0 && (bossDead || (attackerCount == 0 && standbyCount == 0))){
+            emergencyBossGuardAggroActivated = true;
+
+            foreach (var drone in drones){
+                if (drone == null) continue;
+                if (drone.role != DroneRole.BossGuard) continue;
+
+                drone.role = DroneRole.Attacker;
+                ConfigureDroneForRole(drone);
+            }
+
+            RecalculateOrbitOffsets();
+        }
+    }
+
+    private bool IsBossDead(){
+        if (bossTransform == null) return true;
+
+        BossController boss = bossTransform.GetComponentInParent<BossController>();
+        if (boss == null)
+            boss = bossTransform.GetComponentInChildren<BossController>();
+
+        if (boss == null) return false;
+        return boss.isDead;
     }
 }
