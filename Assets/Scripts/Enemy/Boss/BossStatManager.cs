@@ -40,7 +40,6 @@ public class BossStatManager : MonoBehaviour
         }
         overallHealth -= damage;
         CheckForDeath();
-
     }
 
     public void DealHandDamage(bool leftHandDamage, int damage)
