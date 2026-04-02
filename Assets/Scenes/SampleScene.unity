@@ -585,7 +585,7 @@ MonoBehaviour:
   _currentState: {fileID: 0}
   flySpeed: 20
   rotationSpeed: 5
-  hoverHeight: 10
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
@@ -942,7 +942,7 @@ MonoBehaviour:
   _currentState: {fileID: 0}
   flySpeed: 20
   rotationSpeed: 5
-  hoverHeight: 10
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
@@ -1205,8 +1205,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
-  flySpeed: 8
-  rotationSpeed: 2
+  flySpeed: 20
+  rotationSpeed: 5
   hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
@@ -2836,8 +2836,8 @@ MonoBehaviour:
   delayBetweenBullets: 0.2
   burstDelayBetweenBullets: 0.1
   burstSpreadMultiplier: 5
-  autoReload: 0
-  reloadTime: 2
+  autoReload: 1
+  reloadTime: 1
   fireDistance: 100
   fireSpread: 1
   hitLayers:
@@ -3186,8 +3186,8 @@ MonoBehaviour:
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
   flySpeed: 20
-  rotationSpeed: 4
-  hoverHeight: 10
+  rotationSpeed: 5
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
@@ -3450,9 +3450,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
-  flySpeed: 8
-  rotationSpeed: 2
-  hoverHeight: 10
+  flySpeed: 20
+  rotationSpeed: 5
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
@@ -6726,9 +6726,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
-  flySpeed: 8
-  rotationSpeed: 2
-  hoverHeight: 10
+  flySpeed: 20
+  rotationSpeed: 5
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
@@ -9139,8 +9139,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
-  flySpeed: 8
-  rotationSpeed: 2
+  flySpeed: 20
+  rotationSpeed: 5
   hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
@@ -9569,9 +9569,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
-  flySpeed: 50
+  flySpeed: 20
   rotationSpeed: 5
-  hoverHeight: 10
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
@@ -12434,8 +12434,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
-  flySpeed: 8
-  rotationSpeed: 2
+  flySpeed: 20
+  rotationSpeed: 5
   hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
@@ -13049,7 +13049,7 @@ MonoBehaviour:
   _currentState: {fileID: 0}
   flySpeed: 20
   rotationSpeed: 5
-  hoverHeight: 10
+  hoverHeight: 15
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
   hoverBobFrequency: 2
