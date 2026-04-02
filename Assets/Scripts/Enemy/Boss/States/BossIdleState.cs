@@ -10,7 +10,7 @@ public class BossIdleState : BossState
     [SerializeField] LayerMask detectionLayer;
 
     [Header("Detection Radius")]
-    [SerializeField] float detectionRadius = 5;
+    [SerializeField] float detectionRadius = 10;
 
     [SerializeField] LayerMask ignoreMaskForDetection;
 

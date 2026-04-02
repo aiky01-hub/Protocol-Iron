@@ -25,7 +25,7 @@ public class Gun : MonoBehaviour
 
     [Header("Gun Settings")]
     [SerializeField] private int magazineSize = 6;
-    [SerializeField] private float delayBetweenBullets = 0.5f;
+    [SerializeField] private float delayBetweenBullets = 0.2f;
     [SerializeField] private float burstDelayBetweenBullets = 0.1f;
     [SerializeField] private float burstSpreadMultiplier = 3;
 
@@ -35,7 +35,7 @@ public class Gun : MonoBehaviour
 
     [Header("Shooting Raycast Settings")]
     [SerializeField] private float fireDistance = 100f;
-    [SerializeField] private float fireSpread = 3.0f;
+    [SerializeField] private float fireSpread = 1.0f;
 
     [Header("Hit Layers")]
     [SerializeField] private LayerMask hitLayers;
@@ -167,7 +167,8 @@ public class Gun : MonoBehaviour
 
             // Drone hit
             DroneStatManager drone = hit.collider.gameObject.GetComponentInParent<DroneStatManager>();
-            if (drone != null){
+            if (drone != null)
+            {
                 drone.TakeDamage(damage);
             }
 
@@ -234,6 +235,10 @@ public class Gun : MonoBehaviour
         animator.Play("Shoot");
         PlayMuzzleFlash();
         currentBulletInMagazine--;
+        if (currentBulletInMagazine == 0)
+        {
+            StartCoroutine(ReloadSequence());
+        }
         TryAutoReload();
         PerformRaycastShot();
     }

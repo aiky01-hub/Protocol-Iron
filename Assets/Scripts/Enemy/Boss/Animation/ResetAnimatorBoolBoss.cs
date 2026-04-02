@@ -8,7 +8,6 @@ public class ResetAnimatorBoolBoss : StateMachineBehaviour
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
         BossController boss =  animator.GetComponent<BossController>();
-
         if(boss != null)
         {
             boss.isPerformingAction = false;

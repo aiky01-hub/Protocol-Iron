@@ -62,6 +62,7 @@ public class BossStatManager : MonoBehaviour
         {
             overallHealth = 0;
             bossController.isDead = true;
+            bossController.isPerformingAction = true;
             bossController.bossAnimationManager.PlayTargetActionAnimation("Death");
         }
     }
