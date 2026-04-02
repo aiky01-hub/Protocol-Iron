@@ -3186,7 +3186,7 @@ MonoBehaviour:
   startingState: {fileID: 0}
   _currentState: {fileID: 0}
   flySpeed: 20
-  rotationSpeed: 5
+  rotationSpeed: 4
   hoverHeight: 10
   arrivalThreshold: 0.01
   hoverBobAmplitude: 0.25
