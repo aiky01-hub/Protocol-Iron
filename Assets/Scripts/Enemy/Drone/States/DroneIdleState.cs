@@ -42,7 +42,7 @@ public class DroneIdleState : DroneState{
         // if a player attack target exists and they are within range, switch to attack mode
         if (drone.attackTarget != null && attackState != null){
             float dist = Vector3.Distance(drone.transform.position, drone.attackTarget.position);
-            if (dist <= 15f)
+            if (dist <= 40f)
                 return attackState;
         }
 

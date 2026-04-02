@@ -14,4 +14,26 @@ public class PlayerUIManager : MonoBehaviour
 
     [Header("Health")]
     public TextMeshProUGUI currentHealth;
+
+    BossController bossController;
+    DroneManager droneManager;
+
+    void Awake()
+    {
+        bossController = FindAnyObjectByType<BossController>();
+        droneManager = FindAnyObjectByType<DroneManager>();
+    }
+
+    void Update()
+    {
+        CheckIfWin();
+    }
+
+    private void CheckIfWin()
+    {
+        if (bossController.isDead && droneManager.drones.Count == 0)
+        {
+            Debug.Log("Balls or smth");
+        }
+    }
 }

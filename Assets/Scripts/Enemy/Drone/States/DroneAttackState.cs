@@ -11,7 +11,7 @@ public class DroneAttackState : DroneState{
 
     [Header("Detection")]
     [Tooltip("Player must be within this distance for drones to follow and attack.")]
-    public float detectionRange = 15f;
+    public float detectionRange = 100f;
 
     [Header("Formation Settings")]
     [Tooltip("How far in front of the player the drones position themselves.")]
