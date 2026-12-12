@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Runtime.CompilerServices;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
@@ -149,6 +150,7 @@ public class FirstPersonController : MonoBehaviour
         ApplyGravity();
         CameraEffects();
         playerUIManager.currentHealth.text = health.ToString();
+        CheckBounds();
     }
 
     private Vector3 CalculateWorldDirection()
@@ -386,5 +388,13 @@ public class FirstPersonController : MonoBehaviour
     private void Die()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+    }
+
+    private void CheckBounds()
+    {
+        if (transform.position.y < -100)
+        {
+            Die();
+        }
     }
 }

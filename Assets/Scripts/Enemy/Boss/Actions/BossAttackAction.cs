@@ -14,7 +14,7 @@ public class BossAttackAction : ScriptableObject
     [Header("Attack Angles & Distances")]
     public float maximumAttackAngle = 20f;
     public float minimumAttackAngle = -20f;
-    public float maximumAttackDistance = 9f;
-    public float minimumAttackDistance = 8f; 
+    public float maximumAttackDistance = 10f;
+    public float minimumAttackDistance = 9f; 
 }
  

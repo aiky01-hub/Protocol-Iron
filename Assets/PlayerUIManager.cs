@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 public class PlayerUIManager : MonoBehaviour
@@ -33,7 +34,7 @@ public class PlayerUIManager : MonoBehaviour
     {
         if (bossController.isDead && droneManager.drones.Count == 0)
         {
-            Debug.Log("Balls or smth");
+            Application.Quit();
         }
     }
 }

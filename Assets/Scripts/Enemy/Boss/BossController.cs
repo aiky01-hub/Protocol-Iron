@@ -33,8 +33,8 @@ public class BossController : MonoBehaviour
 
     [Header("Attack")]
     public float attackCooldownTimer;
-    public float minimumAttackDistance = 8f;
-    public float maximumAttackDistance = 9f;
+    public float minimumAttackDistance = 9f;
+    public float maximumAttackDistance = 10f;
 
     [Header("Flags")]
     public bool isPerformingAction;
